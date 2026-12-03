@@ -12,7 +12,7 @@
     "goldHistory": [
       {
         "src": "nbp",
-        "n": 755
+        "n": 756
       }
     ]
   },
@@ -3179,7 +3179,7 @@
         },
         {
           "d": "2026-12-03",
-          "v": 444
+          "v": 449
         }
       ]
     },
@@ -8085,7 +8085,7 @@
         },
         {
           "d": "2026-12-03",
-          "v": 208683
+          "v": 191934
         }
       ]
     },
@@ -14664,12 +14664,86 @@
       "at": "2026-12-03",
       "v": 2
     },
+    "dxy|2026-01-26": {
+      "t": "Dollar suffers worst one-day slide since last April after Trump says currency hasn't fallen too low",
+      "src": "CNBC",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNk1raFltb1lheWRYQ3JZYWxFN3Z5MDhKYWVFZHlBOW5tb3FLd1NRM0pzdzMxdlFab1VaWm1maDkzbGlQMEtlTElLSjdoUm1IOGVoNkFPQTJENDVfbFFJTmR0ZG5BTW54MUY2Zlg5NC00WExSZE85dDAyMjVUS0JZN2RLMjU2RUVNbFY0VkNmSTdwUUtXRmlGUTdMdlFTV2o4cHFEaVRuSTJMd9IBrwFBVV95cUxONGI0M3dVajRuQ2I1dW1SSkFSeUlnd0pJZmJYUVFfaENDWnQxdG9RX0o2Qk5ibkJRLS1ZcldGOExJSWFxNEd1d196TlBVem0yQ2lBYl9VU2ctbnNnN09JeFNkcVR3bzlCcUEwTEx2T3h6WUp5M1lrSkxFODVFdW83THBZYkljcm5CTG1vVzlZdnNQY3VJaFlPUGpzVE1US01yQkZKSWxLUFBnLXR1RGNj?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-03-02": {
+      "t": "Dollar Gains as Iran Conflict Spreads. Why the Greenback Is a Haven Again.",
+      "src": "Barron's",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNelJka2J2aUJsYUVXc2llVzZyOXloQU1malJuOHJFYmE3Y3hibUR0NXJJOElidnROYW12TnhYRGJKTXV4VkRJMW5GUGdLNExteUp5S3YyQ20wQldYRGk4QV9TZHVKMGdxNHBua2NiR00tQjlfUnhGMm9uY21NOThvWA?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-02-19": {
+      "t": "Dollar advances after data implies stable labor market",
+      "src": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQc3I2QkxPMUlGcWpsU1lyNGZjMFdybmI4clZ1OVNSVnlDSERUQTFjODVQY2NFbzJDVjh2bkJHUFVsakJiZTJGQWJGcWxrLUk0VE0zeHRMZE9fT2RLUnFJZEwwQ1lQOWxJRnlNZmtpXzdxdTdZVDhfZVk0U2dJYjBnbVJweXRPNmdjb2x4QnVXdkZQdjc3?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-11-11": {
+      "t": "Dollar hits 19-month high as hawkish Fed view lifts yields",
+      "src": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQmd6aUhaTzk5c0pGbUgyQ2U2clNjX0VCQjZVT1g4dmNVUkFFa05DQTRmWHNLVl9oRGJ5R0tfeVZjbGlsSjhwMHNTVEhUaWtJMzJGUk15dnRGd2d5RGpLbEVtZzZFTGVVOHM0cmtMTFNkMTJDbUNPMm5acjZFbjltWC1URXlPTHdOLUlIUVdJOWxqb0xnMndvUGVwYlEtTGNvQXZ0Vg?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-07-30": {
+      "t": "Dollar slips as Fed holds rates steady",
+      "src": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRnFXZFd5UzNzZ1RRdnZ3aFRNT2N6YU1hdVB6UHNzcU9RdUVMRk5MSkEyUGoxY3FnSnM4OHlpdWoyalJwWEl4bWh3YkcteTNieGF1cm8zVzJHenF4ZERNbGVfSURTaFF4bUVhUC1paUFwMk5XZVFNZzRLOFp2aWQ1aktad1d2WVg0QkNhY215bHpRYlBxVldycg?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-06-08": {
+      "t": "Dollar index holds firm amid Middle East tensions and Fed outlook",
+      "src": "TradingView",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPeS1DNmJ5QUEtRXJ4dENvSUtEb2EwcWFnODcwaFZyN0l6UjFLM0tlZk9jcTc3MzdmZzdqbzhFb1IzRmJYdU4zYXN0eFN2dkFwUXUzTk5EYzUyQm1rS1hibUx2NnlwSV9ibE5TeGR2bFV4TGNMRnI0VlhoWjhHbVZQSGpYbWgtMUxGdm1HOGpYQlBJSHdMZzNXSGYxSG9ad2s3cTlVWjB2blB2TE43a0tMa05IWm9KUzhYMVBYelVzNA?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-09-03": {
+      "none": 1,
+      "at": "2026-12-03"
+    },
+    "dxy|2026-11-04": {
+      "t": "Dollar declines after Democrats take US Congress in midterm elections",
+      "src": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMG9Jam5JQ09uMEx5R0FoYnl4ajRFeU03eDQ0RXUyc3FqZ0xxdVo1czh6MUw0Z2E2UDlYcjJMWjR4WnQ4RUVXWVBWMXNqa29IUnl5MEl1TEF6UmhGaGloLXk5MDRSclZ5MXFsMDJXSmxTYnM1Tmc3VDFUbTBCOW5CUVFVSDhBWFYtbG1ickM0eVZBUWdf?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-10-07": {
+      "t": "Dollar gains as oil climbs and investors focus on the Fed",
+      "src": "CNBC",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVmVYbzRZZ2d1cFZ2ejYyZXNxbzhCQ1Q5WGZWMjU0YU1OQWU1VThySVkyVjJnUW9vT28zcFJrdUMzQXlPSXlqWFdMRFJlYjU2cDlURXFiWFJSU2RLdTdxS3VLd0prRHJ2MFZlckRFZHVjaGNUdjNfV0pWRkxpWVQtNDQ4dG9TbXRLMVFWTkw4OXVUUlV5Z3plODdn0gGfAUFVX3lxTE95OEtpeGVSMmdkVFV3dXQxSTF4YTdKZ0hJM3ZfQUU2dzNyZUt1M3NjWG5CSEtVYnpaNkVubXFDTi10Slk5VHZTWk9sbElRR1o3d1UzWC11VjhYd1F5NUZ6OXlkOUhPN3hkOXo5X2UzWDFaOWVhYWxpaE1XSHNhdzMyZ1hGWWp2dVBVMmlrUHluSTAtT01lZnhydF9ERXBoUQ?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-12-02": {
+      "t": "Dollar rallies on US growth, interest rate bets",
+      "src": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbl90aTdhRXRfaEFDQWdVZjlaN2FxLWcxVU9lOGg5UkItLUVIQUc1OHRkSFlsRDZGVGZSUHU2S1BMYWN4RjRCY0hCWHRYUTNCN2U1T2lka3p3VXRIMmJYUDZYakV2MVZiVHFIVWF2S3N1QlI5SVBjNWk1cWRiM0NkcHZ0a3otQWt0X0c5dEJsVmV0ZlNNQ0ctRVVEeVlIa01OOFYwakNZWQ?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
+    "dxy|2026-10-01": {
+      "t": "Dollar Hits Near 18-Month High on Prospect of Higher U.S. Rates",
+      "src": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQkxKV25zTTEzclF5RzZodExmOWZseUtuUGgxY0trUnluV0lSVi1Yb3ROaGJVQzlwNko2NHBRS0ZuM0JPZkJZeHVkRXhDWW9TQjB0NTJ4dFBSSFluRFJuRXpNWFpvV3FvSnI4ODVSbkRUYUF1V2xMbmZ4OEFLcDFoNG5UUU5EN0MtWHdjVkRJMEZJQXE4SlNkSDBiRmpGUnhqS25BWnp6TQ?oc=5",
+      "at": "2026-12-03",
+      "v": 2
+    },
     "_meta": {
       "at": "2026-12-03",
-      "wanted": 56,
-      "looked": 45,
-      "found": 39,
-      "none": 6,
+      "wanted": 54,
+      "looked": 11,
+      "found": 10,
+      "none": 1,
       "errors": 0
     }
   },
@@ -17834,7 +17908,7 @@
     },
     {
       "d": "2026-12-03",
-      "v": 444
+      "v": 449
     }
   ],
   "btc": [
@@ -22736,7 +22810,7 @@
     },
     {
       "d": "2026-12-03",
-      "v": 208683
+      "v": 191934
     }
   ]
 }
