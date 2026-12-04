@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "usdAed": 3.6725,
   "sources": {
     "dxy": "ECB via Frankfurter",
@@ -12,7 +12,7 @@
     "goldHistory": [
       {
         "src": "nbp",
-        "n": 756
+        "n": 757
       }
     ]
   },
@@ -3180,6 +3180,10 @@
         {
           "d": "2026-12-03",
           "v": 449
+        },
+        {
+          "d": "2026-12-04",
+          "v": 966
         }
       ]
     },
@@ -8085,7 +8089,11 @@
         },
         {
           "d": "2026-12-03",
-          "v": 191934
+          "v": 193734
+        },
+        {
+          "d": "2026-12-04",
+          "v": 192499
         }
       ]
     },
@@ -11223,6 +11231,10 @@
         },
         {
           "d": "2026-12-02",
+          "v": 25.32
+        },
+        {
+          "d": "2026-12-03",
           "v": 25.32
         }
       ]
@@ -14362,6 +14374,10 @@
         {
           "d": "2026-12-02",
           "v": 104.8
+        },
+        {
+          "d": "2026-12-03",
+          "v": 104.92
         }
       ]
     }
@@ -14738,13 +14754,46 @@
       "at": "2026-12-03",
       "v": 2
     },
-    "_meta": {
-      "at": "2026-12-03",
-      "wanted": 54,
-      "looked": 11,
-      "found": 10,
+    "gold|2026-12-04": {
+      "t": "Gold rallies to over 2-week high on softer Fed rate outlook, crypto sell-off",
+      "src": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMDdGWjRzOHBDb3g4U3JFRVpaSUNsZUxTWVNhTTUyMHBmOEQzNjRnZ2I1WGpQZEVoR3hJdVcyd252bTFiYVlmbVNzRTQ4WGpkWlNKei1MWWxiUFZwcHFacW5hN0lOUTMyRG5yZC1jUWE1eEphNmowT1pGRHlIbktmLW5PNWNGUDZ0QkkyOWxoSkVOYVA2WmJiNTNHbE5YRzZxX2owSg?oc=5",
+      "at": "2026-12-04",
+      "v": 2
+    },
+    "btc|2026-11-24": {
+      "t": "Bitcoin Price Drops Below $60,000 As Crypto Market Erases Gains From Nvidia Rally",
+      "src": "Forbes",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQclJfX1V6cWRLc1lEUnlzSXZYaUp6Wk54Tlp3MXhVQzRMVlllT1B5dExIclAwSkktQ05zS0Ixd0ZKSnhPbUd0REtPLTFfb3YyVUV5QmRBZmgzZ2R2UTI2aXlaMk82TWU0RHZ3ZlVnZ2RySGFEMVM0em04TWFxaExETFhqSF84VF92YlJYUER6QTlyUFRwRE9yd2RtRUd6UEJFeVNTZkpyRDZUeXM2NG0tUG9EdUNNYy1RRUFJVXNlV0w?oc=5",
+      "at": "2026-12-04",
+      "v": 2
+    },
+    "inr|2026-06-12": {
+      "t": "Rupee rallies as oil slump sparks unwinding of dollar longs",
+      "src": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVnp0bHQ1RVV4dE9lSW9XS2YtaXg4VEMxVU4tcGVrXzFaT0lVQjI4TjVKZU1aUWxFZ0JVcEVkR1IweUJVU1h1NXBNU0lPVm9ORnFRRk0teFkyM1JWZEJNQUpybVdsclU3ZU5rclJrWmh2QW96RjA5akZHTzRGMFlvT1JkZEh3YVNYdnpDNndqZHh3dFdMS0cwRnZQSWY2X0R0RlhWbU9ZM0Q?oc=5",
+      "at": "2026-12-04",
+      "v": 2
+    },
+    "dxy|2026-08-03": {
       "none": 1,
-      "errors": 0
+      "at": "2026-12-04"
+    },
+    "dxy|2026-11-30": {
+      "t": "Dollar rises for fourth day on data, oil prices jump",
+      "src": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSUNCeUZnVGFuazVuRWhuVy02aC1rWXV4Q1FidmdQS1pWdTNTU3RqQ21xcEZVdFZST3pVWXctWFI5aTB0YkREbDl2aGtXdXpBb3FkQmxXRHNXSWhIRk9wOUJvTTBSa3NOUURjemlITmFhWnRhbktBa2tkWUVQR2NPcms5RmhxVEVDazdoTHBaUVpjTjhtRm9xSnBVZ2VGXy04MDR5TA?oc=5",
+      "at": "2026-12-04",
+      "v": 2
+    },
+    "_meta": {
+      "at": "2026-12-04",
+      "wanted": 56,
+      "looked": 6,
+      "found": 4,
+      "none": 1,
+      "errors": 1,
+      "lastError": "http 429"
     }
   },
   "unit": "AED per gram",
@@ -17909,6 +17958,10 @@
     {
       "d": "2026-12-03",
       "v": 449
+    },
+    {
+      "d": "2026-12-04",
+      "v": 966
     }
   ],
   "btc": [
@@ -22810,7 +22863,11 @@
     },
     {
       "d": "2026-12-03",
-      "v": 191934
+      "v": 193734
+    },
+    {
+      "d": "2026-12-04",
+      "v": 192499
     }
   ]
 }
