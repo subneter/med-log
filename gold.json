@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "usdAed": 3.6725,
   "sources": {
     "dxy": "ECB via Frankfurter",
@@ -12,7 +12,7 @@
     "goldHistory": [
       {
         "src": "nbp",
-        "n": 757
+        "n": 756
       }
     ]
   },
@@ -3184,6 +3184,10 @@
         {
           "d": "2026-12-04",
           "v": 966
+        },
+        {
+          "d": "2026-12-05",
+          "v": 965
         }
       ]
     },
@@ -8093,7 +8097,11 @@
         },
         {
           "d": "2026-12-04",
-          "v": 192499
+          "v": 166888
+        },
+        {
+          "d": "2026-12-05",
+          "v": 160842
         }
       ]
     },
@@ -11235,6 +11243,10 @@
         },
         {
           "d": "2026-12-03",
+          "v": 25.32
+        },
+        {
+          "d": "2026-12-04",
           "v": 25.32
         }
       ]
@@ -14378,6 +14390,10 @@
         {
           "d": "2026-12-03",
           "v": 104.92
+        },
+        {
+          "d": "2026-12-04",
+          "v": 105.2
         }
       ]
     }
@@ -14786,14 +14802,20 @@
       "at": "2026-12-04",
       "v": 2
     },
+    "btc|2026-12-04": {
+      "t": "As bitcoin price falls, investors can get a tax break — but there are key things to know",
+      "src": "CNBC",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9QRkVHLXpTQ1NBN05BbE44WXhDTi1hd2hxaXdCSnZlc1BORHNpeGN1MzQ5cXY5S255Uk5hMXBsdFhnWEtnM3VIT2Vnamh6OWR2b3FycnlKZDItckM4ODYxNXJEYzJCWVdMN1h2WkZGVlNKU2VQN2VFbG1jWUJKd9IBgwFBVV95cUxPV0g0eXBlT3RiTGE3OUJJMzFsQmRocnhZWi1RNEltRmF3Vk55c3V3Y0hYMWlCNFFuTU91aVVzcGVyT2IxRy12SWo2OENZNlVHOXE3ekVvcXNFcWtMS2RqMHprbnVvLVEtYnUyWElVWnlZcUhoeWc3NnhTdTNaeXd3bXNKaw?oc=5",
+      "at": "2026-12-05",
+      "v": 2
+    },
     "_meta": {
-      "at": "2026-12-04",
-      "wanted": 56,
-      "looked": 6,
-      "found": 4,
-      "none": 1,
-      "errors": 1,
-      "lastError": "http 429"
+      "at": "2026-12-05",
+      "wanted": 54,
+      "looked": 1,
+      "found": 1,
+      "none": 0,
+      "errors": 0
     }
   },
   "unit": "AED per gram",
@@ -17962,6 +17984,10 @@
     {
       "d": "2026-12-04",
       "v": 966
+    },
+    {
+      "d": "2026-12-05",
+      "v": 965
     }
   ],
   "btc": [
@@ -22867,7 +22893,11 @@
     },
     {
       "d": "2026-12-04",
-      "v": 192499
+      "v": 166888
+    },
+    {
+      "d": "2026-12-05",
+      "v": 160842
     }
   ]
 }
