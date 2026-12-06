@@ -27,18 +27,7 @@
       "used": 457.25,
       "expected": 440.64,
       "usualPremium": 1.37,
-      "repaired": [
-        {
-          "d": "2026-12-04",
-          "was": 966,
-          "now": 440.64
-        },
-        {
-          "d": "2026-12-05",
-          "was": 965,
-          "now": 440.64
-        }
-      ]
+      "repaired": []
     }
   },
   "series": {
@@ -8134,7 +8123,7 @@
         },
         {
           "d": "2026-12-06",
-          "v": 161592
+          "v": 165481
         }
       ]
     },
@@ -14849,9 +14838,16 @@
       "at": "2026-12-06",
       "v": 2
     },
+    "btc|2026-12-06": {
+      "t": "Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
+      "src": "CoinDesk",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVTc4ZHY1RFRGcU1mWVNiQXloZVYxQS1LUV84WmdGY1o2b2hXWXNDWmJzdEZYUW1IQVR2MThtYXBuRGZaQVRMMkpOYllPZy15S184YXUxWnJJQVc2RUktN3A0WVlOYVEtMW9relBTa2JyZXdQMVF5MGpzZHMtWG84OVM1aGRPUXFIZWxTR2tuZ1Izd1R4RmZmeUhrd3hmN3Examl2RjBhODhTMXh0Uk9DU0VJUmFSaGVqb2ZhTg?oc=5",
+      "at": "2026-12-06",
+      "v": 2
+    },
     "_meta": {
       "at": "2026-12-06",
-      "wanted": 55,
+      "wanted": 56,
       "looked": 1,
       "found": 1,
       "none": 0,
@@ -22945,7 +22941,7 @@
     },
     {
       "d": "2026-12-06",
-      "v": 161592
+      "v": 165481
     }
   ]
 }
