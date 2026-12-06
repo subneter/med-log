@@ -524,6 +524,9 @@
   .reorder-hint{
     font-size:11.5px; color:var(--accent); font-weight:600; text-align:center; padding:5px 0 1px;
   }
+  /* a list being rearranged is outlined, so it is clear which one the arrows act on */
+  .card.reordering{box-shadow:0 0 0 2px var(--accent), var(--shadow)}
+  .cat-move{display:flex; gap:1px; margin-right:2px}
   .rt-daynav{display:flex; align-items:center; gap:7px; margin-bottom:9px}
   .nav-arrow{
     flex:0 0 auto; border:0; background:var(--tap); color:var(--ink); width:30px; height:30px;
@@ -892,7 +895,7 @@
       DayLog
     </div>
     <div class="top-right">
-      <div class="ver" id="appVer">v9.6</div>
+      <div class="ver" id="appVer">v9.9</div>
       <button class="iconbtn" id="setBtn" aria-label="Settings">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
@@ -1878,6 +1881,10 @@
   function saveCats(){ memCats = cats; try{ localStorage.setItem(CATS_KEY, JSON.stringify(cats)); }catch(e){} }
   var todos = loadJSON(TODO_KEY, [], memTodos);   // [{id, cat, text, pri, done:null|ms, created:ms}]
   var cats = loadJSON(CATS_KEY, ['Personal'], memCats);
+  /* The list being rearranged, if any. Its tasks swap their star and delete
+     buttons for up/down arrows, and arrows beside its name move the whole
+     list among the others. */
+  var todoReorder = null;
   var DAY_MS = 24 * 60 * 60 * 1000;
 
   /* purge items completed more than a day ago */
@@ -1898,38 +1905,94 @@
   function renderTodo(){
     var box = document.getElementById('catList');
     var html = cats.map(function(cat, ci){
-      var items = todos.filter(function(t){ return t.cat === cat; });
-      items.sort(function(a, b){
-        if(!!a.done !== !!b.done) return a.done ? 1 : -1;       // open first
-        if(a.pri !== b.pri) return a.pri ? -1 : 1;               // priority first
-        return a.created - b.created;
-      });
+      var items = todoSorted(cat);
+      var reord = todoReorder === cat;
       var open = items.filter(function(t){ return !t.done; }).length;
       var rows = items.length === 0
         ? '<div class="empty-note">No tasks yet — add one below</div>'
-        : items.map(function(t){
+        : items.map(function(t, i){
             var p = t.p || 0;                                  /* progress: 0..3 quarters */
             var pct = t.done ? 100 : p * 25;
+            /* an arrow is live only while there is a neighbour in the same band:
+               finished tasks stay at the bottom and starred ones at the top */
+            var upOk = i > 0 && sameBand(items[i - 1], t);
+            var dnOk = i < items.length - 1 && sameBand(items[i + 1], t);
             return '<li class="todo-item'+(t.done ? ' done' : '')+'" data-id="'+t.id+'">' +
               '<span class="prog-fill p'+(t.done ? 3 : p)+'" style="width:'+pct+'%"></span>' +
               '<button class="todo-check" aria-label="Mark done">'+CHECK_SVG+'</button>' +
               '<span class="todo-text">'+esc(t.text)+'</span>' +
               (!t.done && p > 0 ? '<span class="prog-pct">'+pct+'%</span>' : '') +
-              '<button class="todo-star'+(t.pri ? ' on' : '')+'" aria-label="Toggle priority">'+STAR_SVG+'</button>' +
-              '<button class="todo-del'+(isArmed('todo:'+t.id) ? ' armed' : '')+'" aria-label="'+
-                (isArmed('todo:'+t.id) ? 'Tap again to delete' : 'Delete task')+'">'+X_SVG+'</button></li>';
+              (reord
+                ? '<button class="rt-move" data-tmove="-1"'+(upOk ? '' : ' disabled')+' aria-label="Move up">'+UP_SVG+'</button>' +
+                  '<button class="rt-move" data-tmove="1"'+(dnOk ? '' : ' disabled')+' aria-label="Move down">'+DOWN_SVG+'</button>'
+                : '<button class="todo-star'+(t.pri ? ' on' : '')+'" aria-label="Toggle priority">'+STAR_SVG+'</button>' +
+                  '<button class="todo-del'+(isArmed('todo:'+t.id) ? ' armed' : '')+'" aria-label="'+
+                    (isArmed('todo:'+t.id) ? 'Tap again to delete' : 'Delete task')+'">'+X_SVG+'</button>') +
+              '</li>';
           }).join('');
-      return '<section class="card" data-cat="'+esc(cat)+'">' +
+      return '<section class="card'+(reord ? ' reordering' : '')+'" data-cat="'+esc(cat)+'">' +
         '<div class="cat-head"><div class="cat-name">'+esc(cat)+
         ' <span class="cat-count">'+open+' open</span></div>' +
-        '<button class="cat-del'+(isArmed('cat:'+cat) ? ' armed' : '')+'" aria-label="'+
-          (isArmed('cat:'+cat) ? 'Tap again to delete' : 'Delete category')+'">'+X_SVG+'</button></div>' +
+        '<div class="grp-actions">' +
+          (reord
+            ? '<span class="cat-move">' +
+                '<button class="rt-move" data-cmove="-1"'+(ci === 0 ? ' disabled' : '')+' aria-label="Move this list up">'+UP_SVG+'</button>' +
+                '<button class="rt-move" data-cmove="1"'+(ci === cats.length - 1 ? ' disabled' : '')+' aria-label="Move this list down">'+DOWN_SVG+'</button>' +
+              '</span>'
+            : '') +
+          '<button class="grp-btn todo-reord'+(reord ? ' on' : '')+'" aria-label="'+(reord ? 'Done rearranging' : 'Rearrange')+'">'+SORT_SVG+'</button>' +
+          (reord ? '' :
+            '<button class="cat-del'+(isArmed('cat:'+cat) ? ' armed' : '')+'" aria-label="'+
+              (isArmed('cat:'+cat) ? 'Tap again to delete' : 'Delete category')+'">'+X_SVG+'</button>') +
+        '</div></div>' +
+        (reord ? '<div class="reorder-hint">Arrows on a task move it · arrows by the name move this list · ⇅ when done</div>' : '') +
         '<ul class="todo-list">'+rows+'</ul>' +
-        '<div class="todo-add"><input type="text" placeholder="Add a task…" maxlength="80"><button>Add</button></div>' +
+        (reord ? '' : '<div class="todo-add"><input type="text" placeholder="Add a task…" maxlength="80"><button>Add</button></div>') +
         '</section>';
     }).join('');
     box.innerHTML = html;
     if(typeof updateBadge === 'function' && settings) updateBadge();
+  }
+
+  /* Display order: open before finished, starred before the rest, and
+     otherwise the order they sit in the saved list — which is creation order
+     until you move something, so nothing shifts on its own. */
+  function todoSorted(cat){
+    var pos = {};
+    todos.forEach(function(t, i){ pos[t.id] = i; });
+    return todos.filter(function(t){ return t.cat === cat; }).sort(function(a, b){
+      if(!!a.done !== !!b.done) return a.done ? 1 : -1;
+      if(!!a.pri !== !!b.pri) return a.pri ? -1 : 1;
+      return pos[a.id] - pos[b.id];
+    });
+  }
+  function sameBand(a, b){ return !!a.done === !!b.done && !!a.pri === !!b.pri; }
+
+  /* swap a task with the one beside it on screen */
+  function moveTodo(id, dir){
+    var t = null, i;
+    for(i = 0; i < todos.length; i++) if(todos[i].id === id){ t = todos[i]; break; }
+    if(!t) return;
+    var shown = todoSorted(t.cat);
+    var at = shown.indexOf(t), other = shown[at + dir];
+    if(!other || !sameBand(other, t)) return;
+    var a = todos.indexOf(t), b = todos.indexOf(other);
+    todos[a] = other; todos[b] = t;
+    saveTodos(); renderTodo();
+    if(navigator.vibrate) navigator.vibrate(8);
+  }
+  /* move a whole list up or down among the others */
+  function moveCat(cat, dir){
+    var a = cats.indexOf(cat), b = a + dir;
+    if(a < 0 || b < 0 || b >= cats.length) return;
+    cats[a] = cats[b]; cats[b] = cat;
+    saveCats(); renderTodo();
+    if(navigator.vibrate) navigator.vibrate(8);
+    /* keep the moved list in view as it travels */
+    try{
+      var card = document.querySelector('#catList [data-cat="' + cat.replace(/["\\]/g, '\\$&') + '"]');
+      if(card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }catch(err){}
   }
 
   document.getElementById('catAdd').addEventListener('click', addCategory);
@@ -1947,6 +2010,13 @@
     var catCard = e.target.closest('[data-cat]');
     if(!catCard) return;
     var cat = catCard.getAttribute('data-cat');
+    if(e.target.closest('.todo-reord')){
+      todoReorder = todoReorder === cat ? null : cat;
+      disarm(false); renderTodo();
+      return;
+    }
+    var cm = e.target.closest('[data-cmove]');
+    if(cm){ moveCat(cat, +cm.getAttribute('data-cmove')); return; }
     var addBtn = e.target.closest('.todo-add button');
     if(addBtn){
       var input = catCard.querySelector('.todo-add input');
@@ -1963,6 +2033,7 @@
       if(!confirmDelete('cat:' + cat, 'this category')) return;
       cats = cats.filter(function(c){ return c !== cat; });
       todos = todos.filter(function(t){ return t.cat !== cat; });
+      if(todoReorder === cat) todoReorder = null;
       saveCats(); saveTodos(); renderTodo();
       return;
     }
@@ -1972,6 +2043,11 @@
     var item = null;
     for(var i = 0; i < todos.length; i++) if(todos[i].id === id){ item = todos[i]; break; }
     if(!item) return;
+    var tm = e.target.closest('[data-tmove]');
+    if(tm){ moveTodo(id, +tm.getAttribute('data-tmove')); return; }
+    /* while rearranging, a tap on the task itself does nothing — no progress
+       bumps by accident */
+    if(todoReorder === cat) return;
     if(e.target.closest('.todo-del')){
       if(!confirmDelete('todo:' + id, 'this task')) return;
       todos = todos.filter(function(t){ return t.id !== id; });
@@ -2912,10 +2988,13 @@
 
   function queueItems(){ return libItems.filter(function(it){ return !it.done; }); }
   function readItems(){ return libItems.filter(function(it){ return it.done; }); }
+  /* Newest first: the link you added last sits at the top of its group.
+     Starred ones still lead and ticked ones still sink. "Newest" is the
+     saved order read backwards, so a move made with the arrows sticks. */
   function libSort(a, b){
     if(!!a.w !== !!b.w) return a.w ? 1 : -1;            /* ticked sink */
     if(!!a.pri !== !!b.pri) return a.pri ? -1 : 1;
-    return 0;
+    return libItems.indexOf(b) - libItems.indexOf(a);   /* newest first */
   }
   function groupKey(it){
     if(libGroup === 'topic') return it.t || 'No topic';
@@ -2982,10 +3061,17 @@
         var k = groupKey(it);
         if(!seen[k]){ seen[k] = 1; keys.push(k); }
       });
+      /* the group whose newest link is most recent comes first; untagged
+         ones wait at the end of the topic view */
+      var newest = {};
+      all.forEach(function(it){
+        var k = groupKey(it), at = libItems.indexOf(it);
+        if(!(k in newest) || at > newest[k]) newest[k] = at;
+      });
       keys.sort(function(a, b){
         if(a === 'No topic') return 1;
         if(b === 'No topic') return -1;
-        return a.localeCompare(b);
+        return newest[b] - newest[a];
       });
     }
 
@@ -3065,15 +3151,15 @@
   }
 
   function moveLib(id, dir){
-    var idx = -1, i;
-    for(i = 0; i < libItems.length; i++) if(libItems[i].id === id){ idx = i; break; }
-    if(idx < 0) return;
-    var sh = libItems[idx].s, pri = libItems[idx].pri;
-    var j = idx + dir;
-    /* stay within the same shelf and the same priority band, since priority sorts first */
-    while(j >= 0 && j < libItems.length && (libItems[j].s !== sh || !!libItems[j].pri !== !!pri)) j += dir;
-    if(j < 0 || j >= libItems.length) return;
-    var t = libItems[idx]; libItems[idx] = libItems[j]; libItems[j] = t;
+    var it = null, i;
+    for(i = 0; i < libItems.length; i++) if(libItems[i].id === id){ it = libItems[i]; break; }
+    if(!it) return;
+    var shown = queueItems().filter(function(x){ return x.s === it.s; }).sort(libSort);
+    var at = shown.indexOf(it), other = shown[at + dir];
+    /* stay within the same band: starred, ordinary or ticked */
+    if(!other || !!other.pri !== !!it.pri || !!other.w !== !!it.w) return;
+    var a = libItems.indexOf(it), b = libItems.indexOf(other);
+    libItems[a] = other; libItems[b] = it;
     saveLib(); renderLib();
     if(navigator.vibrate) navigator.vibrate(8);
   }
@@ -3253,7 +3339,7 @@
     try{ shelf = localStorage.getItem('lib-shelf-v1') || ''; }catch(e){}
     if(libShelves.indexOf(shelf) < 0) shelf = libShelves[0] || 'Saved';
     var nid = 'l' + Date.now() + Math.floor(Math.random() * 1000);
-    /* pushed, not unshifted, so it lands at the bottom of the shelf */
+    /* saved at the end of the list, which shows it at the top of its shelf */
     libItems.push({ id:nid, s:shelf, title: guess || libHost(link), url:link,
                     pri:false, auto: guess ? 0 : 1 });
     saveLib();
@@ -3898,6 +3984,10 @@
 
   /* ---------- where the numbers come from ---------- */
   var GOLD_PAGE = 'https://dubaicityofgold.com/';
+  /* Every 24K-looking number on the page, then the one that sits closest to
+     the past week's rate. Taking simply the first stopped working on
+     4 Dec 2026, when the page put another 24K figure (966) ahead of the gram
+     rate (~450) and the app showed gold doubling overnight. */
   function parseGoldPage(html){
     var text = String(html)
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -3906,11 +3996,22 @@
       .replace(/&nbsp;|&#160;/gi, ' ')
       .replace(/,/g, '')
       .replace(/\s+/g, ' ');
-    var m = text.match(/24\s*[Kk](?:\s*(?:Gold|Carat))?[^0-9]{0,40}?(\d{3}(?:\.\d{1,2})?)/) ||
-            text.match(/(\d{3}(?:\.\d{1,2})?)[^0-9]{0,20}?24\s*[Kk]/);
-    if(!m) return null;
-    var v = parseFloat(m[1]);
-    return (v >= 100 && v <= 5000) ? Math.round(v * 100) / 100 : null;
+    var cands = [], m;
+    var after = /24\s*[Kk](?:\s*(?:Gold|Carat))?[^0-9]{0,40}?(\d{3,4}(?:\.\d{1,2})?)/g;
+    while((m = after.exec(text))) cands.push(parseFloat(m[1]));
+    var before = /(\d{3,4}(?:\.\d{1,2})?)[^0-9]{0,20}?24\s*[Kk]/g;
+    while((m = before.exec(text))) cands.push(parseFloat(m[1]));
+    cands = cands.filter(function(v){ return v >= 100 && v <= 5000; });
+    if(!cands.length) return null;
+    var week = H.gold.slice(-7).map(function(r){ return r.v; }).sort(function(x, y){ return x - y; });
+    var ref = week.length ? week[Math.floor(week.length / 2)] : 0;
+    if(!ref) return Math.round(cands[0] * 100) / 100;
+    var best = null;
+    cands.forEach(function(v){
+      if(Math.abs(v / ref - 1) > 0.12) return;            /* no real day moves gold that far */
+      if(best === null || Math.abs(v - ref) < Math.abs(best - ref)) best = v;
+    });
+    return best === null ? null : Math.round(best * 100) / 100;
   }
   function readGoldPage(r){
     if(!r.ok) throw 0;

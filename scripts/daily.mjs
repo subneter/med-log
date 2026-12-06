@@ -152,7 +152,11 @@ async function btcSeries() {
  * retail-to-spot ratio to meet the figures already recorded. Days scraped
  * for real are never overwritten by it.                                    */
 
-function parseGold(html) {
+/** Every 24K-looking figure on the page, each with a little of the text
+ *  around it. On 4 Dec 2026 the first such number stopped being the gram
+ *  rate (it read 966 when gold was about 450), so the figure is now chosen
+ *  by agreeing with the world price rather than by position on the page. */
+function goldCandidates(html) {
   const text = String(html)
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -160,22 +164,34 @@ function parseGold(html) {
     .replace(/&nbsp;/gi, ' ')
     .replace(/,/g, '')
     .replace(/\s+/g, ' ');
-  const m = text.match(/24\s*[Kk](?:\s*(?:Gold|Carat))?[^0-9]{0,40}?(\d{3}(?:\.\d{1,2})?)/) ||
-            text.match(/(\d{3}(?:\.\d{1,2})?)[^0-9]{0,20}?24\s*[Kk]/);
-  if (!m) return null;
-  const v = parseFloat(m[1]);
-  return sane(v, 50, 5000) ? Math.round(v * 100) / 100 : null;
+  const out = [], seen = new Set();
+  const add = (v, at, len) => {
+    if (!sane(v, 50, 5000) || seen.has(v) || out.length >= 15) return;
+    seen.add(v);
+    out.push({ v: Math.round(v * 100) / 100, ctx: text.slice(Math.max(0, at - 40), at + len + 25).trim() });
+  };
+  let m;
+  const after = /24\s*[Kk](?:\s*(?:Gold|Carat))?[^0-9]{0,40}?(\d{3,4}(?:\.\d{1,2})?)/g;
+  while ((m = after.exec(text))) add(parseFloat(m[1]), m.index, m[0].length);
+  const before = /(\d{3,4}(?:\.\d{1,2})?)[^0-9]{0,20}?24\s*[Kk]/g;
+  while ((m = before.exec(text))) add(parseFloat(m[1]), m.index, m[0].length);
+  return out;
 }
 
-/** today's Dubai retail rate */
-async function goldRetail() {
+/** the page's candidates, or nothing if the page cannot be read */
+async function goldPage() {
   try {
     const res = await get('https://dubaicityofgold.com/');
-    if (res.ok) {
-      const v = parseGold(await res.text());
-      if (v) return { v, from: 'dubaicityofgold.com' };
-    }
-  } catch (e) { console.log('gold: page —', e.message); }
+    if (!res.ok) throw new Error(`http ${res.status}`);
+    return { cands: goldCandidates(await res.text()), from: 'dubaicityofgold.com' };
+  } catch (e) {
+    console.log('gold: page —', e.message);
+    return null;
+  }
+}
+
+/** today's world spot in AED per gram, for when the history sources are down */
+async function goldSpotNow() {
   for (const ep of [
     { u: 'https://api.gold-api.com/price/XAU', pick: (j) => j?.price },
     { u: 'https://data-asg.goldprice.org/dbXRates/USD', pick: (j) => j?.items?.[0]?.xauPrice }
@@ -183,12 +199,11 @@ async function goldRetail() {
     try {
       const r = await get(ep.u, { accept: 'application/json' });
       if (!r.ok) continue;
-      const oz = Number(ep.pick(await r.json()));
-      const v = Math.round((oz * AED_PER_USD / GRAMS_PER_OZ) * 100) / 100;
-      if (sane(v, 50, 5000)) return { v, from: 'spot price' };
+      const v = Number(ep.pick(await r.json())) * AED_PER_USD / GRAMS_PER_OZ;
+      if (sane(v, 50, 5000)) return v;
     } catch {}
   }
-  return null;
+  return 0;
 }
 
 /** Three years of daily gold, as AED per gram of spot.
@@ -544,29 +559,95 @@ try {
 } catch (e) { console.log('btc: failed —', e.message); }
 
 /* --- gold --- */
+let goldToday = {};
 try {
-  const retail = await goldRetail();
+  const page = await goldPage();
   let spot = [], spotFrom = '';
   try { const g = await goldSpotSeries(goldNotes, plnRates); spot = g.rows; spotFrom = g.from; }
   catch (e) { goldNotes.push({ src: 'all', err: String(e.message || e).slice(0, 120) }); }
   if (spot.length) sources.goldHistory = spotFrom;
 
-  if (spot.length && retail) {
-    /* line the spot history up with the rate actually being charged today */
-    const latestSpot = spot[spot.length - 1][1];
-    const lift = latestSpot > 0 ? retail.v / latestSpot : 1;
-    const scaled = (lift > 0.8 && lift < 1.3) ? spot.map(([d, v]) => [d, v * lift]) : spot;
-    if (lift <= 0.8 || lift >= 1.3) console.log(`gold: ratio ${lift.toFixed(3)} looks wrong, leaving spot unscaled`);
-    else console.log(`gold: ${spot.length} days of spot lifted by ${lift.toFixed(4)}`);
-    /* scaled history first, so a real scraped day always wins */
-    const scraped = series.gold.rows.map((r) => [r.d, r.v]);
-    series.gold.rows = merge(merge([], scaled), scraped);
+  /* spot on any day: that day's fixing, else the latest before it */
+  const spotDays = spot.map(([d]) => d), spotVal = spot.map(([, v]) => v);
+  const spotOn = (d) => {
+    for (let i = spotDays.length - 1; i >= 0; i--) if (spotDays[i] <= d) return spotVal[i];
+    return 0;
+  };
+
+  /* Dubai retail normally sits a steady few percent over spot. Take the
+     usual gap from the last six weeks of stored days — the median, so a
+     bad day or two cannot drag it — rather than from today's page figure,
+     which is the very number being checked. */
+  const ratios = series.gold.rows
+    .filter((r) => r.d < today)
+    .slice(-45)
+    .map((r) => { const sp = spotOn(r.d); return sp ? r.v / sp : 0; })
+    .filter((x) => x > 0.9 && x < 1.2)
+    .sort((a, b) => a - b);
+  const lift = ratios.length ? ratios[Math.floor(ratios.length / 2)] : 1;
+
+  /* days not stored yet get spot lifted to the retail level; stored days stay */
+  if (spot.length) {
+    const stored = series.gold.rows.map((r) => [r.d, r.v]);
+    series.gold.rows = merge(merge([], spot.map(([d, v]) => [d, v * lift])), stored);
   }
-  if (retail) {
-    series.gold.rows = merge(series.gold.rows, [[today, retail.v]]);
-    sources.gold = retail.from;
-    console.log(`gold: ${today} = ${retail.v} (${retail.from})`);
-  } else console.log('gold: no rate today');
+
+  /* Repair the last three weeks: a stored day more than 10% away from what
+     spot says it should be is a misread, not a market move — the largest
+     one-day gold moves on record are about that size, and here it would
+     have to persist. It is replaced in place rather than deleted, so a
+     phone that cached the bad figure is corrected on its next load. */
+  const repaired = [];
+  const since21 = iso(Date.now() - 21 * DAY);
+  for (const r of series.gold.rows) {
+    if (r.d < since21 || r.d >= today) continue;
+    const sp = spotOn(r.d);
+    if (!sp) continue;
+    const e = sp * lift;
+    if (Math.abs(r.v / e - 1) > 0.10) {
+      repaired.push({ d: r.d, was: r.v, now: Math.round(e * 100) / 100 });
+      r.v = Math.round(e * 100) / 100;
+    }
+  }
+
+  /* today: the page's figure that agrees with spot and with yesterday */
+  let spotToday = spotOn(today);
+  if (!spotToday) spotToday = await goldSpotNow();
+  const expect = spotToday * lift;
+  /* without spot, judge by the past week's median rather than yesterday
+     alone, which may itself be the bad reading */
+  const week = series.gold.rows.filter((r) => r.d < today).slice(-7).map((r) => r.v).sort((x, y) => x - y);
+  const prev = week.length ? { v: week[Math.floor(week.length / 2)] } : null;
+  const cands = (page && page.cands) || [];
+  let pick = null;
+  for (const c of cands) {
+    const okSpot = !expect || Math.abs(c.v / expect - 1) <= 0.08;
+    const okPrev = expect || !prev || Math.abs(c.v / prev.v - 1) <= 0.12;
+    if (!okSpot || !okPrev) continue;
+    if (!pick || Math.abs(c.v - (expect || prev.v)) < Math.abs(pick.v - (expect || prev.v))) pick = c;
+  }
+  let todayV = 0;
+  if (pick) {
+    todayV = pick.v;
+    sources.gold = page.from;
+  } else if (expect) {
+    todayV = Math.round(expect * 100) / 100;
+    sources.gold = 'spot price × usual Dubai premium';
+  }
+  if (todayV) series.gold.rows = merge(series.gold.rows, [[today, todayV]]);
+
+  goldToday = {
+    at: today,
+    page: cands.map((c) => ({ v: c.v, ctx: c.ctx.slice(0, 110) })),
+    picked: pick ? pick.v : null,
+    used: todayV || null,
+    expected: expect ? Math.round(expect * 100) / 100 : null,
+    usualPremium: +((lift - 1) * 100).toFixed(2),
+    repaired
+  };
+  console.log(`gold: ${today} = ${todayV || '—'} (${sources.gold || 'no figure'}); ` +
+              `page offered ${cands.map((c) => c.v).join(', ') || 'nothing'}; expected ${goldToday.expected}; ` +
+              `repaired ${repaired.length}`);
 } catch (e) { console.log('gold: failed —', e.message); }
 
 /* --- the reasons behind the big moves --- */
@@ -584,7 +665,7 @@ if (!Object.keys(sources).length && !Object.values(series).some((s) => s.rows.le
       updated: today,
       usdAed: AED_PER_USD,
       sources,
-      notes: { goldHistory: goldNotes },
+      notes: { goldHistory: goldNotes, goldToday },
       series,
       events,
       /* kept so an app that has not updated yet still finds its data */
