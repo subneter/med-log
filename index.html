@@ -963,7 +963,7 @@
       DayLog
     </div>
     <div class="top-right">
-      <div class="ver" id="appVer">v10.0</div>
+      <div class="ver" id="appVer">v10.1</div>
       <button class="iconbtn" id="setBtn" aria-label="Settings">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
@@ -4767,6 +4767,34 @@
      A history file is a small JSON file made for this app. Cars and bills
      are matched by their id, so bringing in the same file twice replaces
      rather than duplicates, and anything you added by hand is left alone. */
+  function importCarsData(j){
+    if(!j || j.daylog !== 'cars' || !Array.isArray(j.cars)) return null;
+    var nc = 0, nr = 0, firstCar = '';
+    j.cars.forEach(function(c){
+      if(!c || !c.id) return;
+      var at = -1;
+      for(var i = 0; i < cars.length; i++) if(cars[i].id === c.id) at = i;
+      if(at > -1){
+        /* keep what you have set on the phone where the file has nothing */
+        var mine = cars[at];
+        Object.keys(c).forEach(function(k){ if(c[k] !== null && c[k] !== undefined && c[k] !== '') mine[k] = c[k]; });
+      }else cars.push(c);
+      if(!firstCar) firstCar = c.id;
+      nc++;
+    });
+    (j.records || []).forEach(function(r){
+      if(!r || !r.id || !r.car) return;
+      var at = -1;
+      for(var i = 0; i < carRecs.length; i++) if(carRecs[i].id === r.id) at = i;
+      if(at > -1) carRecs[at] = r; else carRecs.push(r);
+      nr++;
+    });
+    saveCars(); saveCarRecs();
+    if(firstCar){ carSel = firstCar; try{ localStorage.setItem(CARSEL_KEY, carSel); }catch(e){} }
+    renderCars();
+    return 'Imported ' + nc + (nc === 1 ? ' car' : ' cars') + ' and ' + nr + (nr === 1 ? ' bill' : ' bills');
+  }
+
   document.getElementById('carFile').addEventListener('change', function(){
     var file = this.files && this.files[0];
     this.value = '';
@@ -4775,34 +4803,44 @@
     rd.onload = function(){
       var j;
       try{ j = JSON.parse(rd.result); }catch(e){ toast('That file isn’t a history file'); return; }
-      if(!j || j.daylog !== 'cars' || !Array.isArray(j.cars)){ toast('That file isn’t a car history file'); return; }
-      var nc = 0, nr = 0, firstCar = '';
-      j.cars.forEach(function(c){
-        if(!c || !c.id) return;
-        var at = -1;
-        for(var i = 0; i < cars.length; i++) if(cars[i].id === c.id) at = i;
-        if(at > -1){
-          /* keep what you have set on the phone where the file has nothing */
-          var mine = cars[at];
-          Object.keys(c).forEach(function(k){ if(c[k] !== null && c[k] !== undefined && c[k] !== '') mine[k] = c[k]; });
-        }else cars.push(c);
-        if(!firstCar) firstCar = c.id;
-        nc++;
-      });
-      (j.records || []).forEach(function(r){
-        if(!r || !r.id || !r.car) return;
-        var at = -1;
-        for(var i = 0; i < carRecs.length; i++) if(carRecs[i].id === r.id) at = i;
-        if(at > -1) carRecs[at] = r; else carRecs.push(r);
-        nr++;
-      });
-      saveCars(); saveCarRecs();
-      if(firstCar){ carSel = firstCar; try{ localStorage.setItem(CARSEL_KEY, carSel); }catch(e){} }
-      renderCars();
-      toast('Imported ' + nc + (nc === 1 ? ' car' : ' cars') + ' and ' + nr + (nr === 1 ? ' bill' : ' bills'));
+      var msg = importCarsData(j);
+      toast(msg || 'That file isn’t a car history file');
     };
     rd.readAsText(file);
   });
+
+  /* ---------- import from a link ----------
+     A link ending in #cars=… carries a history inside the part of the
+     address after the #, which a browser never sends to the website. So a
+     car's records can be handed over with one tap without ever touching
+     GitHub. The payload is gzip-compressed JSON in URL-safe base64. Once read,
+     it is wiped from the address bar. */
+  function carsFromLink(){
+    var h = location.hash || '';
+    if(h.indexOf('#cars=') !== 0) return;
+    var b64 = h.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+    while(b64.length % 4) b64 += '=';
+    try{ history.replaceState({}, '', location.pathname + location.search); }catch(e){}
+    var bin;
+    try{ bin = atob(b64); }catch(e){ toast('That link is incomplete — try copying it again'); return; }
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var gz = bytes[0] === 0x1f && bytes[1] === 0x8b;
+    var text = (gz && typeof DecompressionStream === 'function')
+      ? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+      : Promise.resolve(gz ? null : new TextDecoder().decode(bytes));
+    text.then(function(t){
+      if(t === null){ toast('This browser can’t open that link — use the history file instead'); return; }
+      var msg = importCarsData(JSON.parse(t));
+      if(!msg){ toast('That link isn’t a car history'); return; }
+      showTab('car');
+      toast(msg);
+    }).catch(function(){ toast('That link is damaged — try copying it again'); });
+  }
+  carsFromLink();
+  /* if the app is already open on this page, a tapped link only changes the
+     part after the #, without reloading — catch that too */
+  window.addEventListener('hashchange', carsFromLink);
 
   /* ---------- taps ---------- */
   document.getElementById('carView').addEventListener('click', function(e){
