@@ -752,6 +752,74 @@
   }
   .backup-nag .nag-x{background:transparent; color:var(--ink-2); padding:6px 4px; font-size:13px}
 
+  /* ---------- cars tab ---------- */
+  #carView{display:flex; flex-direction:column; gap:10px}
+  .car-tile{cursor:pointer}
+  .car-head{display:flex; align-items:center; gap:11px}
+  .car-ico{flex:0 0 auto; width:38px; height:38px; border-radius:12px; display:flex; align-items:center;
+    justify-content:center; background:var(--accent-soft); color:var(--accent)}
+  .car-name{flex:1; min-width:0; display:flex; flex-direction:column}
+  .car-name b{font-size:17px; font-weight:800; letter-spacing:-.3px}
+  .car-name span{font-size:12px; color:var(--ink-2); font-weight:600; margin-top:1px}
+  .car-go{font-size:22px; color:var(--ink-2); font-weight:300; padding:0 2px}
+  .car-stats{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:11px}
+  .car-stat{background:var(--tap); border-radius:11px; padding:8px 10px; display:flex; flex-direction:column; min-width:0}
+  .car-stat span{font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+  .car-stat b{font-size:15.5px; font-weight:800; letter-spacing:-.3px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .car-stat em{font-style:normal; font-size:11px; color:var(--ink-2); font-weight:600; margin-top:1px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  /* overdue reads in the app's own warning colour, with the word itself saying so */
+  .car-stat.bad b{color:var(--down)}
+  .car-stat.warn b{color:var(--dot-p)}
+  .car-bar{display:flex; justify-content:space-between; align-items:center; flex:0 0 auto}
+  .car-back, .car-edit{border:0; background:transparent; font:inherit; font-size:13.5px; font-weight:700;
+    color:var(--accent); cursor:pointer; display:flex; align-items:center; gap:4px; padding:4px 2px}
+  .car-lines{margin-top:10px; font-size:12px; color:var(--ink-2); line-height:1.5; font-weight:600}
+  .car-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .car-chip{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--tap); border-radius:999px; padding:4px 9px}
+  .car-chip b{color:var(--ink); font-weight:800}
+  .car-search input{width:100%; box-sizing:border-box; border:1.5px solid var(--line); background:var(--card);
+    color:var(--ink); font:inherit; font-size:14.5px; padding:10px 12px; border-radius:12px}
+  #carHits:not(:empty){margin-top:9px}
+  .car-hits-n{font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin-bottom:4px}
+  .car-hit{padding:8px 0; border-bottom:1px solid var(--line); cursor:pointer; display:flex; flex-direction:column; gap:1px}
+  .car-hit:last-child{border-bottom:0}
+  .car-hit b{font-size:14px; font-weight:700}
+  .car-hit span{font-size:12px; color:var(--ink-2); font-weight:600}
+  .car-hit .car-hit-sub{font-size:11px}
+  .car-hit mark, .car-items mark{background:color-mix(in srgb, var(--accent) 22%, transparent); color:inherit; border-radius:3px; padding:0 1px}
+  .car-recs{display:flex; flex-direction:column; gap:10px}
+  .car-rec{padding:11px 13px}
+  .car-rec-head{display:flex; gap:10px; align-items:flex-start; cursor:pointer}
+  .car-rec-main{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .car-rec-top{font-size:11.5px; color:var(--ink-2); font-weight:700}
+  .car-rec-main b{font-size:14.5px; font-weight:700; line-height:1.3}
+  .car-rec-sub{font-size:11.5px; color:var(--ink-2); font-weight:600}
+  .car-rec-amt{flex:0 0 auto; font-size:14px; font-weight:800; white-space:nowrap}
+  .car-rec.open{box-shadow:0 0 0 2px var(--accent), var(--shadow)}
+  .car-rec-body{margin-top:9px; border-top:1px solid var(--line); padding-top:8px}
+  .car-rec-meta{font-size:11.5px; color:var(--ink-2); font-weight:600; margin-bottom:6px}
+  .car-items{width:100%; border-collapse:collapse; font-size:12.5px}
+  .car-items td{padding:5px 0; border-bottom:1px dashed var(--line); vertical-align:top}
+  .car-items td.a{text-align:right; white-space:nowrap; padding-left:10px; font-weight:700}
+  .car-items .q{color:var(--ink-2); font-weight:700}
+  .car-items .pn, .car-items .orig{display:block; font-size:10.5px; color:var(--ink-2); font-weight:600}
+  .car-items tr.vat td{color:var(--ink-2)}
+  .car-items tr.tot td{border-bottom:0; font-weight:800; padding-top:7px}
+  .car-rec-notes{margin-top:8px; font-size:12px; color:var(--ink-2); line-height:1.45; background:var(--tap);
+    border-radius:10px; padding:8px 10px}
+  .sheet .cf-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+  .sheet .cf-grid label, .sheet .cf-one{display:flex; flex-direction:column; gap:4px; font-size:11.5px;
+    font-weight:700; color:var(--ink-2); min-width:0}
+  .sheet .cf-one{margin-top:10px}
+  .sheet .cf-grid input, .sheet .cf-one input, .sheet .cf-one textarea, .sheet .cf-grid select{
+    border:1.5px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:14.5px;
+    padding:9px 10px; border-radius:11px; min-width:0; width:100%; box-sizing:border-box}
+  .sheet .cf-one textarea{resize:vertical; min-height:74px; font-size:13.5px; line-height:1.4}
+  .sheet .cf-h{margin:16px 0 0; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
+  .sheet .cf-check{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; font-weight:600}
+  .set-test.armed{background:var(--danger); border-color:var(--danger); color:#fff}
+
 /* ---------- rates tab ---------- */
   /* Four things at once, so each one collapses to a single line you can read
      at a glance and opens on a tap. Colours checked for colour-blind
@@ -895,7 +963,7 @@
       DayLog
     </div>
     <div class="top-right">
-      <div class="ver" id="appVer">v9.9</div>
+      <div class="ver" id="appVer">v10.0</div>
       <button class="iconbtn" id="setBtn" aria-label="Settings">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
@@ -1054,6 +1122,10 @@
 
   <main class="page hide" id="page-gold"></main>
 
+  <main class="page hide" id="page-car">
+    <div id="carView"></div>
+    <input type="file" id="carFile" accept=".json,application/json" style="display:none">
+  </main>
   <main class="page hide" id="page-lib">
     <div class="lib-tabs" id="libTabs">
       <button data-v="queue" class="on">Queue <span class="cat-count" id="libNq">0</span></button>
@@ -1112,6 +1184,10 @@
     <button id="tab-lib" aria-label="Library">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="m10 7 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
       Library
+    </button>
+    <button id="tab-car" aria-label="Cars">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>
+      Cars
     </button>
   </nav>
 
@@ -1207,6 +1283,62 @@
   <div class="sheet-done"><button id="setDone">Done</button></div>
 </div>
 
+
+<div class="sheet" id="carSheet" role="dialog" aria-modal="true">
+  <div class="grabber"></div>
+  <h2 id="carSheetTitle">Add a car</h2>
+  <label class="cf-one">Name<input id="cfName" maxlength="40" placeholder="e.g. Toyota Camry"></label>
+  <div class="cf-grid">
+    <label>Year<input id="cfYear" type="number" inputmode="numeric" placeholder="e.g. 2017"></label>
+    <label>Colour<input id="cfColor" maxlength="20"></label>
+  </div>
+  <label class="cf-one">Plate<input id="cfPlate" maxlength="24"></label>
+  <p class="cf-h">Purchase</p>
+  <div class="cf-grid">
+    <label>Month bought<input id="cfBought" type="month"></label>
+    <label>Price (AED)<input id="cfPrice" type="number" inputmode="decimal"></label>
+  </div>
+  <div class="cf-grid">
+    <label>km when bought<input id="cfBoughtKm" type="number" inputmode="numeric"></label>
+    <label>Value drop %/yr<input id="cfDep" type="number" inputmode="decimal"></label>
+  </div>
+  <p class="cf-h">Service</p>
+  <div class="cf-grid">
+    <label>Every (months)<input id="cfMonths" type="number" inputmode="numeric"></label>
+    <label>or every (km)<input id="cfEveryKm" type="number" inputmode="numeric"></label>
+  </div>
+  <label class="cf-one">Odometer now (km)<input id="cfOdo" type="number" inputmode="numeric"></label>
+  <label class="cf-one">Notes<textarea id="cfNotes" rows="2"></textarea></label>
+  <div class="sheet-done"><button id="cfSave">Save</button></div>
+  <button class="set-test" id="cfDelete">Delete this car</button>
+</div>
+
+<div class="sheet" id="recSheet" role="dialog" aria-modal="true">
+  <div class="grabber"></div>
+  <h2 id="recSheetTitle">Add a bill or service</h2>
+  <div class="cf-grid">
+    <label>Date<input id="rfDate" type="date"></label>
+    <label>Type<select id="rfType">
+      <option value="service">Service</option><option value="repair">Repair</option>
+      <option value="parts">Parts</option><option value="tyres">Tyres</option>
+      <option value="battery">Battery</option><option value="insurance">Insurance</option>
+      <option value="registration">Registration</option><option value="other">Other</option>
+    </select></label>
+  </div>
+  <label class="cf-one">Garage or shop<input id="rfGarage" maxlength="80"></label>
+  <label class="cf-one">What was done<input id="rfTitle" maxlength="120" placeholder="e.g. Oil change and filters"></label>
+  <div class="cf-grid">
+    <label>Paid (AED)<input id="rfTotal" type="number" inputmode="decimal" placeholder="adds up items if blank"></label>
+    <label>Odometer (km)<input id="rfKm" type="number" inputmode="numeric"></label>
+  </div>
+  <label class="cf-one">Items, one per line<textarea id="rfItems" rows="4" placeholder="2 × Front brake pads — 310&#10;Engine oil 5W-30 — 180 · PN 12345-ABC"></textarea></label>
+  <label class="cf-check"><input type="checkbox" id="rfExVat"> Item prices are before VAT</label>
+  <label class="cf-one">Invoice no.<input id="rfRef" maxlength="40"></label>
+  <label class="cf-one">Notes<textarea id="rfNotes" rows="2"></textarea></label>
+  <div class="sheet-done"><button id="rfSave">Save</button></div>
+  <button class="set-test" id="rfDelete">Delete this bill</button>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1226,6 +1358,7 @@
     'dot-log-v1', 'dot-gap-excl-v1',
     'gold-hist-v1', 'gold-state-v1', 'btc-hist-v1', 'inr-hist-v1', 'dxy-hist-v1', 'rate-open-v1', 'rate-notes-v1', 'rate-auto-v1', 'lib-items-v1', 'lib-shelves-v1',
     'lib-topics-v1', 'lib-view-v1', 'lib-group-v1', 'lib-shelf-v1',
+    'cars-v1', 'car-recs-v1', 'car-sel-v1',
     'settings-v1', 'active-tab-v1', 'tabs-hidden-v1', 'last-backup-v1'
   ];
   /* Keys that hold things you actually typed. The backup is scored on these,
@@ -1233,7 +1366,7 @@
   var CONTENT_KEYS = [
     'paracetamol-log-v1', 'todos-v1', 'routines-v1', 'routine-log-v1',
     'dot-log-v1', 'lib-items-v1', 'todo-cats-v1', 'routine-groups-v1', 'lib-shelves-v1',
-    'lib-topics-v1'
+    'lib-topics-v1', 'cars-v1', 'car-recs-v1'
   ];
   var BACKUP_CACHE = 'daylog-backup', lastMirror = '', mirrorTimer = null;
 
@@ -1818,8 +1951,8 @@
 
   /* ==================== TABS ==================== */
   var TAB_KEY = 'active-tab-v1';
-  var TABS = ['meds','todo','routine','dot','gold','lib'];
-  var TAB_NAMES = { meds:'Meds', todo:'To-Do', routine:'Routine', dot:'Dot', gold:'Rates', lib:'Library' };
+  var TABS = ['meds','todo','routine','dot','gold','lib','car'];
+  var TAB_NAMES = { meds:'Meds', todo:'To-Do', routine:'Routine', dot:'Dot', gold:'Rates', lib:'Library', car:'Cars' };
   var HIDE_KEY = 'tabs-hidden-v1';
   var hiddenTabs = loadJSON(HIDE_KEY, [], null) || [];
   function saveHidden(){ try{ localStorage.setItem(HIDE_KEY, JSON.stringify(hiddenTabs)); }catch(e){} }
@@ -4197,6 +4330,522 @@
 
   renderRates();
   fetchRates(true);
+
+  /* ==================== CARS ====================
+     Each car keeps its own history of bills — service, repairs, parts, and
+     anything else paid for — with the line items where a bill has them, so
+     "when did I last change the brake pads, where, and for how much" is one
+     search away. Everything lives on this phone only, like the rest of the
+     app: a history file is brought in with Import, never through the website. */
+  var CARS_KEY = 'cars-v1', CARREC_KEY = 'car-recs-v1', CARSEL_KEY = 'car-sel-v1';
+  var memCars = null, memCarRecs = null;
+  var cars = loadJSON(CARS_KEY, [], memCars);          // [{id, name, make, model, year, plate, color, bought:{d,price,km}, every:{months,km}, dep, odo:{d,km}, notes}]
+  var carRecs = loadJSON(CARREC_KEY, [], memCarRecs);  // [{id, car, d, km, garage, type, ref, title, total, vat, exVat, items:[{n,o,q,unit,amt,pn}], notes}]
+  function saveCars(){ memCars = cars; try{ localStorage.setItem(CARS_KEY, JSON.stringify(cars)); }catch(e){} }
+  function saveCarRecs(){ memCarRecs = carRecs; try{ localStorage.setItem(CARREC_KEY, JSON.stringify(carRecs)); }catch(e){} }
+  var carSel = '';
+  try{ carSel = localStorage.getItem(CARSEL_KEY) || ''; }catch(e){}
+  var carOpenRec = '', carQuery = '', carEditId = '', recEditId = '', carDelArmed = false, recDelArmed = false;
+
+  var CAR_TYPES = [
+    ['service', 'Service'], ['repair', 'Repair'], ['parts', 'Parts'], ['tyres', 'Tyres'],
+    ['battery', 'Battery'], ['insurance', 'Insurance'], ['registration', 'Registration'], ['other', 'Other']
+  ];
+  function typeName(t){
+    for(var i = 0; i < CAR_TYPES.length; i++) if(CAR_TYPES[i][0] === t) return CAR_TYPES[i][1];
+    return 'Other';
+  }
+  var CAR_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>';
+  var PEN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+  var BACK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+
+  function carById(id){ for(var i = 0; i < cars.length; i++) if(cars[i].id === id) return cars[i]; return null; }
+  function recsOf(id){
+    return carRecs.filter(function(r){ return r.car === id; })
+      .sort(function(a, b){ return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+  }
+  function aed(n, dp){
+    if(!(n === 0 || n)) return '—';
+    if(dp === undefined) dp = (Math.round(n) === n) ? 0 : 2;
+    return 'AED ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+  function plainNum(n){ return Number(n).toLocaleString('en-US'); }
+  /* "2025-10-09" -> 9 Oct 2025; "2026-01" -> Jan 2026 */
+  function carDate(s){
+    if(!s) return '';
+    var p = String(s).split('-');
+    var m = MONTHS[(+p[1] || 1) - 1].slice(0, 3);
+    return p[2] ? (+p[2]) + ' ' + m + ' ' + p[0] : m + ' ' + p[0];
+  }
+  function isoToDate(s){
+    var p = String(s).split('-');
+    return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 15);   /* a month-only date counts as mid-month */
+  }
+  function addMonths(dt, n){ var x = new Date(dt.getTime()); x.setMonth(x.getMonth() + n); return x; }
+  function isoOf(dt){ return keyOf(dt); }
+
+  /* ---------- the figures on each tile ---------- */
+  function spentOn(id){
+    var t = 0;
+    carRecs.forEach(function(r){ if(r.car === id) t += Number(r.total) || 0; });
+    return Math.round(t * 100) / 100;
+  }
+  /* Value: what you paid, less a steady yearly rate (15% unless you set
+     another), compounded from the purchase date. A rough guide, marked as an
+     estimate wherever it appears. */
+  function estValue(c){
+    if(!c.bought || !(c.bought.price > 0) || !c.bought.d) return null;
+    var years = (Date.now() - isoToDate(c.bought.d).getTime()) / (365.25 * 86400000);
+    if(years < 0) years = 0;
+    var rate = (c.dep === 0 || c.dep) ? c.dep : 15;
+    return Math.round(c.bought.price * Math.pow(1 - rate / 100, years) / 100) * 100;
+  }
+  /* Today's km: the latest reading, carried forward at the pace the readings
+     show. One reading alone gives no pace, so that reading is used as it is. */
+  function kmNow(c){
+    var pts = [];
+    if(c.bought && c.bought.km && c.bought.d) pts.push({ t: isoToDate(c.bought.d).getTime(), km: +c.bought.km });
+    carRecs.forEach(function(r){ if(r.car === c.id && r.km > 0) pts.push({ t: isoToDate(r.d).getTime(), km: +r.km }); });
+    if(c.odo && c.odo.km && c.odo.d) pts.push({ t: isoToDate(c.odo.d).getTime(), km: +c.odo.km });
+    if(!pts.length) return null;
+    pts.sort(function(a, b){ return a.t - b.t; });
+    var first = pts[0], last = pts[pts.length - 1];
+    var days = (last.t - first.t) / 86400000, rate = 0;
+    if(days >= 30 && last.km > first.km) rate = (last.km - first.km) / days;
+    var since = Math.max(0, (Date.now() - last.t) / 86400000);
+    return { km: Math.round(last.km + rate * since), rate: rate, asOf: last.t, estimated: rate > 0 && since > 1 };
+  }
+  /* Next service: months or km after the last bill marked Service, whichever
+     comes first. With no service on record it counts from the purchase. */
+  function nextService(c){
+    var every = c.every || {}, months = every.months || 6, kmEvery = every.km || 10000;
+    var svc = recsOf(c.id).filter(function(r){ return r.type === 'service'; })[0] || null;
+    var baseD = svc ? svc.d : (c.bought && c.bought.d) || null;
+    if(!baseD) return null;
+    var due = addMonths(isoToDate(baseD), months);
+    var daysLeft = Math.round((due.getTime() - midnight().getTime()) / 86400000);
+    var out = { due: due, daysLeft: daysLeft, svc: svc, months: months, kmEvery: kmEvery, byKm: false };
+    var baseKm = svc ? svc.km : (c.bought && c.bought.km);
+    var now = kmNow(c);
+    if(baseKm > 0 && now){
+      out.dueKm = baseKm + kmEvery;
+      out.kmLeft = out.dueKm - now.km;
+      if(now.rate > 0){
+        var dKm = Math.round(out.kmLeft / now.rate);
+        if(dKm < daysLeft){ out.byKm = true; out.daysLeft = dKm; out.due = addDays(midnight(), dKm); }
+      }else if(out.kmLeft <= 0){ out.byKm = true; out.daysLeft = Math.min(daysLeft, 0); }
+    }
+    return out;
+  }
+  function serviceText(ns){
+    if(!ns) return { main: 'Set a purchase date', cls: '' };
+    var d = ns.daysLeft;
+    if(d < 0) return { main: 'Overdue', sub: 'since ' + carDate(isoOf(ns.due)), cls: 'bad' };
+    if(d === 0) return { main: 'Due today', sub: carDate(isoOf(ns.due)), cls: 'bad' };
+    if(d <= 30) return { main: 'In ' + d + (d === 1 ? ' day' : ' days'), sub: carDate(isoOf(ns.due)), cls: 'warn' };
+    var mo = Math.round(d / 30.4);
+    return { main: carDate(isoOf(ns.due)), sub: 'in ' + (mo <= 1 ? d + ' days' : mo + ' months'), cls: '' };
+  }
+
+  /* ---------- the garage: one tile per car ---------- */
+  function carTile(c){
+    var ns = serviceText(nextService(c)), v = estValue(c), recs = recsOf(c.id);
+    var meta = [c.year, c.color, c.plate].filter(function(x){ return x; }).join(' · ');
+    return '<section class="card car-tile" data-car="'+esc(c.id)+'">' +
+      '<div class="car-head"><span class="car-ico">'+CAR_SVG+'</span>' +
+        '<span class="car-name"><b>'+esc(c.name || 'Car')+'</b><span>'+esc(meta || 'Tap to add details')+'</span></span>' +
+        '<span class="car-go">›</span></div>' +
+      '<div class="car-stats">' +
+        '<div class="car-stat '+ns.cls+'"><span>Next service</span><b>'+ns.main+'</b>'+(ns.sub ? '<em>'+ns.sub+'</em>' : '')+'</div>' +
+        '<div class="car-stat"><span>Value</span><b>'+(v ? aed(v) : '—')+'</b><em>'+(v ? 'est. from purchase' : 'add purchase price')+'</em></div>' +
+        '<div class="car-stat"><span>Spent</span><b>'+aed(spentOn(c.id), 0)+'</b><em>'+recs.length+(recs.length === 1 ? ' bill' : ' bills')+'</em></div>' +
+        '<div class="car-stat"><span>Last work</span><b>'+(recs[0] ? carDate(recs[0].d) : '—')+'</b><em>'+(recs[0] ? esc(shortGarage(recs[0].garage)) : 'nothing yet')+'</em></div>' +
+      '</div></section>';
+  }
+  function shortGarage(g){ return String(g || '').split(',')[0].replace(/\s+(LLC|L\.L\.C\.?|Trading|General Repairing)\b.*$/i, '').trim(); }
+
+  function renderCars(){
+    var box = document.getElementById('carView');
+    if(!box) return;
+    var c = carById(carSel);
+    if(!c){ carSel = ''; box.innerHTML = garageView(); return; }
+    box.innerHTML = carDetail(c);
+  }
+  function garageView(){
+    return (cars.length
+      ? cars.map(carTile).join('')
+      : '<section class="card"><div class="empty-note">No cars yet. Add one, or import a history file.</div></section>') +
+      '<section class="card"><div class="set-pair" style="margin-top:0">' +
+        '<button class="set-test" data-car-add="1" style="margin-top:0">+ Add a car</button>' +
+        '<button class="set-test" data-car-import="1" style="margin-top:0">Import history file</button>' +
+      '</div><p class="set-note">Car records stay on this phone, and are included in Settings → Backup.</p></section>';
+  }
+
+  /* ---------- one car: summary, search, every bill ---------- */
+  function carDetail(c){
+    var recs = recsOf(c.id), ns = nextService(c), st = serviceText(ns), v = estValue(c), spent = spentOn(c.id);
+    var now = kmNow(c);
+    var meta = [c.year, c.color, c.plate].filter(function(x){ return x; }).join(' · ');
+    var byType = {};
+    recs.forEach(function(r){ byType[r.type || 'other'] = (byType[r.type || 'other'] || 0) + (Number(r.total) || 0); });
+    var typeChips = Object.keys(byType).sort(function(a, b){ return byType[b] - byType[a]; }).map(function(t){
+      return '<span class="car-chip">'+typeName(t)+' <b>'+aed(Math.round(byType[t]), 0)+'</b></span>';
+    }).join('');
+
+    var svcLine = ns
+      ? (ns.svc ? 'Last service ' + carDate(ns.svc.d) : 'No service on record — counted from purchase') +
+        ' · every ' + ns.months + ' months or ' + plainNum(ns.kmEvery) + ' km' +
+        (ns.dueKm ? ' · due by ' + plainNum(ns.dueKm) + ' km' : '')
+      : '';
+    /* with nothing but the purchase reading there is no pace to go on, so
+       say that plainly instead of repeating the same figure twice */
+    var onlyPurchase = now && c.bought && +c.bought.km === now.km && !now.estimated &&
+      !(c.odo && c.odo.km) && !recs.some(function(r){ return r.km > 0; });
+    var kmLine = !now ? 'No odometer reading yet — add one in Edit car'
+      : onlyPurchase ? plainNum(now.km) + ' km at purchase · no reading since — add today\u2019s in Edit car'
+      : (now.estimated ? '≈ ' + plainNum(now.km) + ' km today (estimated from your readings)'
+                       : plainNum(now.km) + ' km at last reading, ' + carDate(isoOf(new Date(now.asOf)))) +
+        (c.bought && c.bought.km ? ' · ' + plainNum(c.bought.km) + ' km at purchase' : '');
+
+    var html =
+      '<div class="car-bar"><button class="car-back" data-car-back="1">'+BACK_SVG+' Cars</button>' +
+        '<button class="car-edit" data-car-edit="'+esc(c.id)+'">'+PEN_SVG+' Edit car</button></div>' +
+      '<section class="card car-sum">' +
+        '<div class="car-head"><span class="car-ico">'+CAR_SVG+'</span>' +
+          '<span class="car-name"><b>'+esc(c.name || 'Car')+'</b><span>'+esc(meta || 'No details yet')+'</span></span></div>' +
+        '<div class="car-stats">' +
+          '<div class="car-stat '+st.cls+'"><span>Next service</span><b>'+st.main+'</b>'+(st.sub ? '<em>'+st.sub+'</em>' : '')+'</div>' +
+          '<div class="car-stat"><span>Value</span><b>'+(v ? aed(v) : '—')+'</b><em>'+(v ? 'est. −' + ((c.dep === 0 || c.dep) ? c.dep : 15) + '% a year' : 'add purchase price')+'</em></div>' +
+          '<div class="car-stat"><span>Spent on upkeep</span><b>'+aed(spent, 0)+'</b><em>'+recs.length+(recs.length === 1 ? ' bill' : ' bills')+'</em></div>' +
+          '<div class="car-stat"><span>With purchase</span><b>'+(c.bought && c.bought.price ? aed(spent + c.bought.price, 0) : '—')+'</b><em>'+(c.bought && c.bought.d ? 'bought ' + carDate(c.bought.d) : 'no purchase set')+'</em></div>' +
+        '</div>' +
+        '<div class="car-lines">' +
+          (svcLine ? '<div>'+svcLine+'</div>' : '') +
+          '<div>'+kmLine+'</div>' +
+        '</div>' +
+        (typeChips ? '<div class="car-chips">'+typeChips+'</div>' : '') +
+      '</section>' +
+      '<section class="card"><div class="car-search">' +
+        '<input type="search" id="carQ" placeholder="Search parts, work or garage — e.g. brake pads" value="'+esc(carQuery)+'" autocomplete="off">' +
+      '</div><div id="carHits">'+searchHits(c)+'</div></section>' +
+      '<div class="car-recs">' + (recs.length ? recs.map(recCard).join('') :
+        '<section class="card"><div class="empty-note">No bills yet</div></section>') + '</div>' +
+      '<section class="card"><button class="set-test" data-rec-add="'+esc(c.id)+'" style="margin-top:0">+ Add a bill or service</button></section>';
+    return html;
+  }
+
+  function itemAmt(it, r){ return aed(it.amt) + (r.exVat ? ' + VAT' : ''); }
+  function recCard(r){
+    var open = carOpenRec === r.id;
+    var items = r.items || [];
+    return '<section class="card car-rec'+(open ? ' open' : '')+'" id="rec-'+esc(r.id)+'" data-rec="'+esc(r.id)+'">' +
+      '<div class="car-rec-head">' +
+        '<span class="car-rec-main"><span class="car-rec-top">'+carDate(r.d)+' · '+esc(shortGarage(r.garage))+'</span>' +
+          '<b>'+esc(r.title || typeName(r.type))+'</b>' +
+          '<span class="car-rec-sub">'+typeName(r.type)+(items.length ? ' · ' + items.length + (items.length === 1 ? ' item' : ' items') : '')+(r.km ? ' · ' + plainNum(r.km) + ' km' : '')+'</span></span>' +
+        '<span class="car-rec-amt">'+aed(r.total)+'</span>' +
+      '</div>' +
+      (open
+        ? '<div class="car-rec-body">' +
+            '<div class="car-rec-meta">'+esc(r.garage || '')+(r.ref ? ' · ' + esc(r.ref) : '')+'</div>' +
+            (items.length
+              ? '<table class="car-items">' + items.map(function(it){
+                  return '<tr><td>'+(it.q > 1 ? '<span class="q">'+it.q+'×</span> ' : '')+esc(it.n)+
+                    (it.pn ? '<span class="pn">'+esc(it.pn)+'</span>' : '')+
+                    (it.o && it.o.toLowerCase() !== String(it.n).toLowerCase() ? '<span class="orig">“'+esc(it.o)+'”</span>' : '')+'</td>' +
+                    '<td class="a">'+(it.amt || it.amt === 0 ? itemAmt(it, r) : '')+'</td></tr>';
+                }).join('') +
+                (r.exVat && r.vat ? '<tr class="vat"><td>VAT</td><td class="a">'+aed(r.vat)+'</td></tr>' : '') +
+                '<tr class="tot"><td>Paid</td><td class="a">'+aed(r.total)+'</td></tr></table>'
+              : '') +
+            (r.notes ? '<div class="car-rec-notes">'+esc(r.notes)+'</div>' : '') +
+            '<div class="set-pair"><button class="set-test" data-rec-edit="'+esc(r.id)+'" style="margin-top:0">Edit</button></div>' +
+          '</div>'
+        : '') +
+    '</section>';
+  }
+
+  /* ---------- search ----------
+     Every word has to appear, in any order, across the item's name, the
+     invoice's own wording, the part number, the garage, the bill's title and
+     its notes. A trailing "s" is forgiven, so "pads" finds "brake pad". */
+  function searchHits(c){
+    var q = carQuery.trim().toLowerCase();
+    if(!q) return '';
+    var words = q.split(/\s+/).filter(function(w){ return w; });
+    function has(hay, w){
+      return hay.indexOf(w) > -1 || (w.length > 3 && w.slice(-1) === 's' && hay.indexOf(w.slice(0, -1)) > -1);
+    }
+    function all(hay){ hay = hay.toLowerCase(); return words.every(function(w){ return has(hay, w); }); }
+    /* an item hits when every word is in it; a bill hits as a whole only
+       when none of its items does but the words are spread across the bill */
+    var hits = [];
+    recsOf(c.id).forEach(function(r){
+      var itemHits = (r.items || []).filter(function(it){ return all([it.n, it.o, it.pn].join(' ')); });
+      itemHits.forEach(function(it){ hits.push({ r: r, it: it }); });
+      if(!itemHits.length){
+        var hay = [r.garage, r.title, r.notes, r.ref, typeName(r.type)].concat((r.items || []).map(function(it){ return [it.n, it.o, it.pn].join(' '); })).join(' ');
+        if(all(hay)) hits.push({ r: r, it: null });
+      }
+    });
+    if(!hits.length) return '<div class="empty-note">Nothing matches “'+esc(carQuery.trim())+'”</div>';
+    var mark = function(s){
+      var out = esc(String(s || ''));
+      words.forEach(function(w){
+        var stem = (w.length > 3 && w.slice(-1) === 's') ? w.slice(0, -1) : w;
+        out = out.replace(new RegExp('(' + stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>');
+      });
+      return out;
+    };
+    return '<div class="car-hits-n">'+hits.length+(hits.length === 1 ? ' match' : ' matches')+'</div>' +
+      hits.map(function(h){
+        var r = h.r, it = h.it;
+        return '<div class="car-hit" data-hit="'+esc(r.id)+'">' +
+          '<b>'+(it ? (it.q > 1 ? it.q + '× ' : '') + mark(it.n) : mark(r.title))+'</b>' +
+          '<span>'+carDate(r.d)+' · '+esc(shortGarage(r.garage))+(it && (it.amt || it.amt === 0) ? ' · '+itemAmt(it, r) : '')+'</span>' +
+          '<span class="car-hit-sub">'+(it && it.pn ? 'Part '+mark(it.pn)+' · ' : '')+'Bill '+aed(r.total)+(r.ref ? ' · '+esc(r.ref) : '')+'</span>' +
+        '</div>';
+      }).join('');
+  }
+
+  /* ---------- the edit sheets ---------- */
+  function openCarSheet(id){
+    var c = id ? carById(id) : null;
+    carEditId = c ? c.id : '';
+    carDelArmed = false;
+    var b = (c && c.bought) || {}, ev = (c && c.every) || {}, od = (c && c.odo) || {};
+    var f = function(k, v){ var el = document.getElementById(k); if(el) el.value = (v === null || v === undefined) ? '' : v; };
+    document.getElementById('carSheetTitle').textContent = c ? 'Edit ' + (c.name || 'car') : 'Add a car';
+    f('cfName', c ? c.name : ''); f('cfYear', c ? c.year : ''); f('cfPlate', c ? c.plate : '');
+    f('cfColor', c ? c.color : '');
+    f('cfBought', b.d ? String(b.d).slice(0, 7) : ''); f('cfPrice', b.price); f('cfBoughtKm', b.km);
+    f('cfMonths', ev.months || 6); f('cfEveryKm', ev.km || 10000);
+    var now = c ? kmNow(c) : null;
+    f('cfOdo', od.km || ''); document.getElementById('cfOdo').placeholder = now ? plainNum(now.km) + (now.estimated ? ' (est.)' : '') : 'e.g. 118000';
+    f('cfDep', c && (c.dep === 0 || c.dep) ? c.dep : 15);
+    f('cfNotes', c ? c.notes : '');
+    var del = document.getElementById('cfDelete');
+    del.style.display = c ? '' : 'none';
+    del.classList.remove('armed'); del.textContent = 'Delete this car';
+    document.getElementById('carSheet').classList.add('open'); overlay.classList.add('open');
+  }
+  function closeCarSheets(){
+    document.getElementById('carSheet').classList.remove('open');
+    document.getElementById('recSheet').classList.remove('open');
+  }
+  function numOrNull(id){ var v = parseFloat(String(document.getElementById(id).value).replace(/,/g, '')); return isFinite(v) ? v : null; }
+  function textOf(id){ return String(document.getElementById(id).value || '').trim(); }
+
+  document.getElementById('cfSave').addEventListener('click', function(){
+    var name = textOf('cfName');
+    if(!name){ toast('Give the car a name'); return; }
+    var c = carEditId ? carById(carEditId) : null;
+    if(!c){
+      c = { id: 'car' + Date.now() + Math.floor(Math.random() * 1000) };
+      cars.push(c);
+    }
+    c.name = name;
+    var yr = numOrNull('cfYear'); c.year = yr ? Math.round(yr) : null;
+    c.plate = textOf('cfPlate'); c.color = textOf('cfColor');
+    var bd = textOf('cfBought'), price = numOrNull('cfPrice'), bkm = numOrNull('cfBoughtKm');
+    c.bought = (bd || price || bkm) ? { d: bd || null, price: price, km: bkm } : null;
+    c.every = { months: Math.max(1, Math.round(numOrNull('cfMonths') || 6)), km: Math.max(500, Math.round(numOrNull('cfEveryKm') || 10000)) };
+    var odo = numOrNull('cfOdo');
+    var prevOdo = c.odo && c.odo.km;
+    if(odo && odo !== prevOdo) c.odo = { d: todayKey(), km: Math.round(odo) };
+    else if(!odo) c.odo = null;
+    var dep = numOrNull('cfDep'); c.dep = (dep === null) ? 15 : Math.max(0, Math.min(60, dep));
+    c.notes = textOf('cfNotes');
+    saveCars();
+    carSel = c.id; try{ localStorage.setItem(CARSEL_KEY, carSel); }catch(e){}
+    closeCarSheets(); overlay.classList.remove('open');
+    renderCars();
+    toast('Saved');
+  });
+  document.getElementById('cfDelete').addEventListener('click', function(){
+    var c = carById(carEditId);
+    if(!c) return;
+    var n = carRecs.filter(function(r){ return r.car === c.id; }).length;
+    if(!carDelArmed){
+      carDelArmed = true;
+      this.classList.add('armed');
+      this.textContent = 'Tap again — deletes the car' + (n ? ' and its ' + n + (n === 1 ? ' bill' : ' bills') : '');
+      return;
+    }
+    cars = cars.filter(function(x){ return x.id !== c.id; });
+    carRecs = carRecs.filter(function(r){ return r.car !== c.id; });
+    saveCars(); saveCarRecs();
+    carSel = ''; try{ localStorage.setItem(CARSEL_KEY, ''); }catch(e){}
+    closeCarSheets(); overlay.classList.remove('open');
+    renderCars();
+    toast('Car deleted');
+  });
+
+  /* Items are edited as plain lines, one per item:
+       2 × Front shock absorber — 672 · PN 51611-TG7-A01
+     The quantity, the amount and the part number are each optional. */
+  function itemsToText(items){
+    return (items || []).map(function(it){
+      return (it.q > 1 ? it.q + ' × ' : '') + it.n +
+        (it.amt || it.amt === 0 ? ' — ' + it.amt : '') + (it.pn ? ' · PN ' + it.pn : '');
+    }).join('\n');
+  }
+  function textToItems(text, old){
+    var byName = {};
+    (old || []).forEach(function(it){ byName[String(it.n).toLowerCase()] = it; });
+    return String(text || '').split('\n').map(function(line){
+      line = line.trim();
+      if(!line) return null;
+      var it = {}, m;
+      if((m = line.match(/\s*·\s*PN\s*(\S+)\s*$/i))){ it.pn = m[1]; line = line.slice(0, m.index); }
+      if((m = line.match(/\s*[—–-]\s*([\d,]+(?:\.\d+)?)\s*$/))){ it.amt = parseFloat(m[1].replace(/,/g, '')); line = line.slice(0, m.index); }
+      if((m = line.match(/^(\d+)\s*[×x*]\s*/i))){ it.q = +m[1]; line = line.slice(m[0].length); }
+      it.n = line.trim() || 'Item';
+      if(!it.q) it.q = 1;
+      var prev = byName[it.n.toLowerCase()];
+      if(prev){ if(prev.o) it.o = prev.o; if(prev.unit) it.unit = prev.unit; if(!it.pn && prev.pn) it.pn = prev.pn; }
+      return it;
+    }).filter(function(x){ return x; });
+  }
+
+  function openRecSheet(carId, recId){
+    var r = null;
+    for(var i = 0; i < carRecs.length; i++) if(carRecs[i].id === recId) r = carRecs[i];
+    recEditId = r ? r.id : '';
+    recDelArmed = false;
+    document.getElementById('recSheet').setAttribute('data-car', carId);
+    document.getElementById('recSheetTitle').textContent = r ? 'Edit bill' : 'Add a bill or service';
+    var f = function(k, v){ document.getElementById(k).value = (v === null || v === undefined) ? '' : v; };
+    f('rfDate', r ? r.d : todayKey());
+    f('rfGarage', r ? r.garage : ''); f('rfType', r ? (r.type || 'other') : 'service');
+    f('rfTitle', r ? r.title : ''); f('rfTotal', r ? r.total : ''); f('rfKm', r ? r.km : '');
+    f('rfRef', r ? r.ref : ''); f('rfItems', r ? itemsToText(r.items) : ''); f('rfNotes', r ? r.notes : '');
+    document.getElementById('rfExVat').checked = !!(r && r.exVat);
+    var del = document.getElementById('rfDelete');
+    del.style.display = r ? '' : 'none';
+    del.classList.remove('armed'); del.textContent = 'Delete this bill';
+    document.getElementById('recSheet').classList.add('open'); overlay.classList.add('open');
+  }
+  document.getElementById('rfSave').addEventListener('click', function(){
+    var carId = document.getElementById('recSheet').getAttribute('data-car');
+    var d = textOf('rfDate');
+    if(!d){ toast('Pick the date'); return; }
+    var total = numOrNull('rfTotal');
+    var r = null;
+    for(var i = 0; i < carRecs.length; i++) if(carRecs[i].id === recEditId) r = carRecs[i];
+    var items = textToItems(document.getElementById('rfItems').value, r && r.items);
+    if(total === null){
+      /* no total typed: add up the items, if they carry amounts */
+      var sum = 0, any = false;
+      items.forEach(function(it){ if(it.amt || it.amt === 0){ sum += it.amt; any = true; } });
+      if(!any){ toast('Enter the amount paid'); return; }
+      total = Math.round(sum * (document.getElementById('rfExVat').checked ? 1.05 : 1) * 100) / 100;
+    }
+    if(!r){ r = { id: 'rec' + Date.now() + Math.floor(Math.random() * 1000), car: carId }; carRecs.push(r); }
+    r.d = d; r.garage = textOf('rfGarage'); r.type = document.getElementById('rfType').value;
+    r.title = textOf('rfTitle'); r.total = total;
+    var km = numOrNull('rfKm'); r.km = km ? Math.round(km) : null;
+    r.ref = textOf('rfRef'); r.items = items; r.notes = textOf('rfNotes');
+    r.exVat = document.getElementById('rfExVat').checked;
+    saveCarRecs();
+    carOpenRec = r.id;
+    closeCarSheets(); overlay.classList.remove('open');
+    renderCars();
+    toast('Saved');
+  });
+  document.getElementById('rfDelete').addEventListener('click', function(){
+    if(!recDelArmed){ recDelArmed = true; this.classList.add('armed'); this.textContent = 'Tap again to delete'; return; }
+    carRecs = carRecs.filter(function(r){ return r.id !== recEditId; });
+    saveCarRecs();
+    closeCarSheets(); overlay.classList.remove('open');
+    renderCars();
+    toast('Bill deleted');
+  });
+  overlay.addEventListener('click', closeCarSheets);
+
+  /* ---------- import ----------
+     A history file is a small JSON file made for this app. Cars and bills
+     are matched by their id, so bringing in the same file twice replaces
+     rather than duplicates, and anything you added by hand is left alone. */
+  document.getElementById('carFile').addEventListener('change', function(){
+    var file = this.files && this.files[0];
+    this.value = '';
+    if(!file) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var j;
+      try{ j = JSON.parse(rd.result); }catch(e){ toast('That file isn’t a history file'); return; }
+      if(!j || j.daylog !== 'cars' || !Array.isArray(j.cars)){ toast('That file isn’t a car history file'); return; }
+      var nc = 0, nr = 0, firstCar = '';
+      j.cars.forEach(function(c){
+        if(!c || !c.id) return;
+        var at = -1;
+        for(var i = 0; i < cars.length; i++) if(cars[i].id === c.id) at = i;
+        if(at > -1){
+          /* keep what you have set on the phone where the file has nothing */
+          var mine = cars[at];
+          Object.keys(c).forEach(function(k){ if(c[k] !== null && c[k] !== undefined && c[k] !== '') mine[k] = c[k]; });
+        }else cars.push(c);
+        if(!firstCar) firstCar = c.id;
+        nc++;
+      });
+      (j.records || []).forEach(function(r){
+        if(!r || !r.id || !r.car) return;
+        var at = -1;
+        for(var i = 0; i < carRecs.length; i++) if(carRecs[i].id === r.id) at = i;
+        if(at > -1) carRecs[at] = r; else carRecs.push(r);
+        nr++;
+      });
+      saveCars(); saveCarRecs();
+      if(firstCar){ carSel = firstCar; try{ localStorage.setItem(CARSEL_KEY, carSel); }catch(e){} }
+      renderCars();
+      toast('Imported ' + nc + (nc === 1 ? ' car' : ' cars') + ' and ' + nr + (nr === 1 ? ' bill' : ' bills'));
+    };
+    rd.readAsText(file);
+  });
+
+  /* ---------- taps ---------- */
+  document.getElementById('carView').addEventListener('click', function(e){
+    var t;
+    if(e.target.closest('[data-car-import]')){ document.getElementById('carFile').click(); return; }
+    if(e.target.closest('[data-car-add]')){ openCarSheet(''); return; }
+    if((t = e.target.closest('[data-car-edit]'))){ openCarSheet(t.getAttribute('data-car-edit')); return; }
+    if(e.target.closest('[data-car-back]')){
+      carSel = ''; carQuery = ''; carOpenRec = '';
+      try{ localStorage.setItem(CARSEL_KEY, ''); }catch(err){}
+      renderCars(); return;
+    }
+    if((t = e.target.closest('[data-rec-add]'))){ openRecSheet(t.getAttribute('data-rec-add'), ''); return; }
+    if((t = e.target.closest('[data-rec-edit]'))){ openRecSheet(carSel, t.getAttribute('data-rec-edit')); return; }
+    if((t = e.target.closest('[data-hit]'))){
+      carOpenRec = t.getAttribute('data-hit');
+      renderCars();
+      var el = document.getElementById('rec-' + carOpenRec);
+      if(el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+    if((t = e.target.closest('.car-rec-head'))){
+      var id = t.closest('[data-rec]').getAttribute('data-rec');
+      carOpenRec = carOpenRec === id ? '' : id;
+      renderCars();
+      return;
+    }
+    if((t = e.target.closest('.car-tile'))){
+      carSel = t.getAttribute('data-car'); carQuery = ''; carOpenRec = '';
+      try{ localStorage.setItem(CARSEL_KEY, carSel); }catch(err){}
+      renderCars();
+      var pg = document.getElementById('page-car'); if(pg) pg.scrollTop = 0;
+    }
+  });
+  /* search as you type, without redrawing the box you are typing in */
+  document.getElementById('carView').addEventListener('input', function(e){
+    if(e.target.id !== 'carQ') return;
+    carQuery = e.target.value;
+    var c = carById(carSel);
+    if(c) document.getElementById('carHits').innerHTML = searchHits(c);
+  });
+
+  renderCars();
 
   /* ==================== SETTINGS ==================== */
   var SET_KEY = 'settings-v1';
