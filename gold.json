@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "usdAed": 3.6725,
   "sources": {
     "dxy": "ECB via Frankfurter",
     "inr": "ECB via Frankfurter",
     "btc": "CryptoCompare / Coinbase",
     "goldHistory": "NBP daily fixing",
-    "gold": "dubaicityofgold.com"
+    "gold": "spot price × usual Dubai premium"
   },
   "notes": {
     "goldHistory": [
@@ -16,16 +16,11 @@
       }
     ],
     "goldToday": {
-      "at": "2026-12-06",
-      "page": [
-        {
-          "v": 457.25,
-          "ctx": "ail jewellery price &middot; AED / Gram 24K 457.25 22K 423.50 21K 406.00 18"
-        }
-      ],
-      "picked": 457.25,
-      "used": 457.25,
-      "expected": 440.64,
+      "at": "2026-12-07",
+      "page": [],
+      "picked": null,
+      "used": 435.54,
+      "expected": 435.54,
       "usualPremium": 1.37,
       "repaired": []
     }
@@ -3206,6 +3201,10 @@
         {
           "d": "2026-12-06",
           "v": 457.25
+        },
+        {
+          "d": "2026-12-07",
+          "v": 435.54
         }
       ]
     },
@@ -8123,7 +8122,11 @@
         },
         {
           "d": "2026-12-06",
-          "v": 165481
+          "v": 170369
+        },
+        {
+          "d": "2026-12-07",
+          "v": 172132
         }
       ]
     },
@@ -14845,9 +14848,16 @@
       "at": "2026-12-06",
       "v": 2
     },
+    "gold|2026-12-07": {
+      "t": "Gold Declines as Traders Assess Fed’s Appetite for Rate Hikes",
+      "src": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0pDNmJrdVRNNlZUZTRNcGpzc2lKbHdpZmdjb3ZIWk51aEptdTZTNG5nT245UVk2a1BwOUNQMW5SUTI1WjBYelRVZ3NEYWMwYkx6WW8wZWhHNVhkR05Xd19RdXRXZmpYOHVvejhXclhoaTI5d0xhazM4Z3c3aTlOM2duQW5pMi1mbk5oNEF3UTJpWG5SbjllcmxEMHNWTnJwOUwtUGc0QnB0VTRQVTd3VzhB?oc=5",
+      "at": "2026-12-07",
+      "v": 2
+    },
     "_meta": {
-      "at": "2026-12-06",
-      "wanted": 56,
+      "at": "2026-12-07",
+      "wanted": 54,
       "looked": 1,
       "found": 1,
       "none": 0,
@@ -18028,6 +18038,10 @@
     {
       "d": "2026-12-06",
       "v": 457.25
+    },
+    {
+      "d": "2026-12-07",
+      "v": 435.54
     }
   ],
   "btc": [
@@ -22941,7 +22955,11 @@
     },
     {
       "d": "2026-12-06",
-      "v": 165481
+      "v": 170369
+    },
+    {
+      "d": "2026-12-07",
+      "v": 172132
     }
   ]
 }
