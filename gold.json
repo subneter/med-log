@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "usdAed": 3.6725,
   "sources": {
     "dxy": "ECB via Frankfurter",
@@ -16,11 +16,11 @@
       }
     ],
     "goldToday": {
-      "at": "2026-12-07",
+      "at": "2026-12-08",
       "page": [],
       "picked": null,
-      "used": 435.54,
-      "expected": 435.54,
+      "used": 453.6,
+      "expected": 453.6,
       "usualPremium": 1.37,
       "repaired": []
     }
@@ -3205,6 +3205,10 @@
         {
           "d": "2026-12-07",
           "v": 435.54
+        },
+        {
+          "d": "2026-12-08",
+          "v": 453.6
         }
       ]
     },
@@ -8126,7 +8130,11 @@
         },
         {
           "d": "2026-12-07",
-          "v": 172132
+          "v": 174073
+        },
+        {
+          "d": "2026-12-08",
+          "v": 174791
         }
       ]
     },
@@ -11273,6 +11281,10 @@
         {
           "d": "2026-12-04",
           "v": 25.32
+        },
+        {
+          "d": "2026-12-07",
+          "v": 25.25
         }
       ]
     },
@@ -14419,6 +14431,10 @@
         {
           "d": "2026-12-04",
           "v": 105.2
+        },
+        {
+          "d": "2026-12-07",
+          "v": 104.68
         }
       ]
     }
@@ -14855,11 +14871,25 @@
       "at": "2026-12-07",
       "v": 2
     },
+    "inr|2026-07-27": {
+      "t": "RBI Intervention Lifts Rupee to Strongest Gain in Over a Month",
+      "src": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbVY4OE9Hd0I5SUlRUHhIRVpkX20tV0w2aDV4QkFDaWU3cFZHRUxkVkQtMm1kRDRack9HTzhDVDU5LVlvMGNJTnYycS1CQzVXbGNpY1NTNkctc0UyX2VJMlpReEx0b2hqRFl2WF82XzUxU0dYV3p4Ylk4bXhJaTlFdFhyS1ZzQWo4NVBKQnNTRmFOcXBWcDFtbHVCZ3FSZVFBVG5RLWdJSjhDSFNvQXNuOXdDdw?oc=5",
+      "at": "2026-12-08",
+      "v": 2
+    },
+    "dxy|2026-12-07": {
+      "t": "Asian shares gain with central banks in focus; oil, Aussie dollar fall",
+      "src": "WTVB",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWEwzamttc3ZpRURqMHg2VXhRVGx4SU1QQjMxbFJOMV95LTdiUDBfUklfeDJ6MVBsMzktM1RaOFlHbnhyZUVQVUlzakJiSVBQcjhGRkluOWhTejg1eEJJYzc1eFpaRDhnYlM0Z2xJVEF0cElBMHNCS25FTkpCZFo1YTA1UXNxRlZTaTFjeUttRWw1eUVVeHUyNmVHODhtdXc5?oc=5",
+      "at": "2026-12-08",
+      "v": 2
+    },
     "_meta": {
-      "at": "2026-12-07",
-      "wanted": 54,
-      "looked": 1,
-      "found": 1,
+      "at": "2026-12-08",
+      "wanted": 52,
+      "looked": 2,
+      "found": 2,
       "none": 0,
       "errors": 0
     }
@@ -18042,6 +18072,10 @@
     {
       "d": "2026-12-07",
       "v": 435.54
+    },
+    {
+      "d": "2026-12-08",
+      "v": 453.6
     }
   ],
   "btc": [
@@ -22959,7 +22993,11 @@
     },
     {
       "d": "2026-12-07",
-      "v": 172132
+      "v": 174073
+    },
+    {
+      "d": "2026-12-08",
+      "v": 174791
     }
   ]
 }
