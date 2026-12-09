@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "usdAed": 3.6725,
   "sources": {
     "dxy": "ECB via Frankfurter",
@@ -16,11 +16,11 @@
       }
     ],
     "goldToday": {
-      "at": "2026-12-08",
+      "at": "2026-12-09",
       "page": [],
       "picked": null,
-      "used": 453.6,
-      "expected": 453.6,
+      "used": 452.39,
+      "expected": 452.39,
       "usualPremium": 1.37,
       "repaired": []
     }
@@ -3209,6 +3209,10 @@
         {
           "d": "2026-12-08",
           "v": 453.6
+        },
+        {
+          "d": "2026-12-09",
+          "v": 452.39
         }
       ]
     },
@@ -7642,7 +7646,7 @@
         },
         {
           "d": "2026-08-07",
-          "v": 237991
+          "v": 238314
         },
         {
           "d": "2026-08-08",
@@ -8134,7 +8138,11 @@
         },
         {
           "d": "2026-12-08",
-          "v": 174791
+          "v": 173649
+        },
+        {
+          "d": "2026-12-09",
+          "v": 186717
         }
       ]
     },
@@ -11285,6 +11293,14 @@
         {
           "d": "2026-12-07",
           "v": 25.25
+        },
+        {
+          "d": "2026-12-08",
+          "v": 25.2
+        },
+        {
+          "d": "2026-12-09",
+          "v": 25.19
         }
       ]
     },
@@ -14435,6 +14451,14 @@
         {
           "d": "2026-12-07",
           "v": 104.68
+        },
+        {
+          "d": "2026-12-08",
+          "v": 104.86
+        },
+        {
+          "d": "2026-12-09",
+          "v": 104.64
         }
       ]
     }
@@ -14885,11 +14909,18 @@
       "at": "2026-12-08",
       "v": 2
     },
+    "btc|2026-12-09": {
+      "t": "Buoyant bitcoin tops $50,000 as analysts call Fed rate increase a big mistake",
+      "src": "CoinDesk",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcmxOelBnTVlrV1o4eXFZY0szWDNXNWpITlR6dUFFVkZnVmsya3paNDlqbDJFWU9McUVWM3N4b1A1dDRZclVqZlRTVHBsSTI1OVQ3cGl5dnRfMXl0cTdFNDYtbnlLQ19CYmZ2Q3FGa1pGclFPYzJoYzNPZTI3elZQdmRKVnh1Ym1vanQtbzRlUWVpbTdzNlRTMkhGZUM1WnpnRmdsQTg1V1FXN1JjRkJiSFBmTQ?oc=5",
+      "at": "2026-12-09",
+      "v": 2
+    },
     "_meta": {
-      "at": "2026-12-08",
+      "at": "2026-12-09",
       "wanted": 52,
-      "looked": 2,
-      "found": 2,
+      "looked": 1,
+      "found": 1,
       "none": 0,
       "errors": 0
     }
@@ -18076,6 +18107,10 @@
     {
       "d": "2026-12-08",
       "v": 453.6
+    },
+    {
+      "d": "2026-12-09",
+      "v": 452.39
     }
   ],
   "btc": [
@@ -22505,7 +22540,7 @@
     },
     {
       "d": "2026-08-07",
-      "v": 237991
+      "v": 238314
     },
     {
       "d": "2026-08-08",
@@ -22997,7 +23032,11 @@
     },
     {
       "d": "2026-12-08",
-      "v": 174791
+      "v": 173649
+    },
+    {
+      "d": "2026-12-09",
+      "v": 186717
     }
   ]
 }
