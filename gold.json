@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "usdAed": 3.6725,
   "sources": {
     "dxy": "ECB via Frankfurter",
@@ -16,11 +16,11 @@
       }
     ],
     "goldToday": {
-      "at": "2026-12-10",
+      "at": "2026-12-11",
       "page": [],
       "picked": null,
-      "used": 451.43,
-      "expected": 451.43,
+      "used": 446.62,
+      "expected": 446.62,
       "usualPremium": 1.37,
       "repaired": []
     }
@@ -3217,6 +3217,10 @@
         {
           "d": "2026-12-10",
           "v": 451.43
+        },
+        {
+          "d": "2026-12-11",
+          "v": 446.62
         }
       ]
     },
@@ -8150,7 +8154,11 @@
         },
         {
           "d": "2026-12-10",
-          "v": 174538
+          "v": 172182
+        },
+        {
+          "d": "2026-12-11",
+          "v": 171329
         }
       ]
     },
@@ -11313,6 +11321,10 @@
         {
           "d": "2026-12-10",
           "v": 25.26
+        },
+        {
+          "d": "2026-12-11",
+          "v": 25.17
         }
       ]
     },
@@ -14475,6 +14487,10 @@
         {
           "d": "2026-12-10",
           "v": 104.89
+        },
+        {
+          "d": "2026-12-11",
+          "v": 105.19
         }
       ]
     }
@@ -14939,9 +14955,16 @@
       "at": "2026-12-10",
       "v": 2
     },
+    "btc|2026-12-10": {
+      "t": "BTC price news: Bitcoin drops nearly 5% to $46,700 as AI fears hammer Asian tech stocks",
+      "src": "CoinDesk",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWC1DWGhaNjB6ZDRTZ0ZNMVpWRWYyZ3VYVjVsTTJhRmZYYmNTcFpMUmxhNlc2LWRTTUIyTEVKZFExcno2bDlKTnR2RTM0Mmc4bTdMc1U2QnNnREx1VGpVZ3E2TGZUOGd4OEt5TGlVbWRHZVNBTi1vblpGY1ZZdlVTNnhnVXBuZDVKMEp0RDVxeU5hNXF6R29HSGFCTUZ2TzJKbWdzcWN5eTVaMmVLZzIwbl81MDMtOVE?oc=5",
+      "at": "2026-12-11",
+      "v": 2
+    },
     "_meta": {
-      "at": "2026-12-10",
-      "wanted": 53,
+      "at": "2026-12-11",
+      "wanted": 52,
       "looked": 1,
       "found": 1,
       "none": 0,
@@ -18138,6 +18161,10 @@
     {
       "d": "2026-12-10",
       "v": 451.43
+    },
+    {
+      "d": "2026-12-11",
+      "v": 446.62
     }
   ],
   "btc": [
@@ -23067,7 +23094,11 @@
     },
     {
       "d": "2026-12-10",
-      "v": 174538
+      "v": 172182
+    },
+    {
+      "d": "2026-12-11",
+      "v": 171329
     }
   ]
 }
