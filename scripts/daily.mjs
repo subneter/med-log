@@ -178,12 +178,29 @@ function goldCandidates(html) {
   return out;
 }
 
+/** Every 22K-looking figure — the purity a pavan (8 g) is sold in. */
+function gold22Candidates(html) {
+  const text = String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/,/g, '')
+    .replace(/\s+/g, ' ');
+  const out = new Set();
+  let m;
+  const re = /22\s*[Kk](?:\s*(?:Gold|Carat))?[^0-9]{0,40}?(\d{3,4}(?:\.\d{1,2})?)/g;
+  while ((m = re.exec(text))) { const v = parseFloat(m[1]); if (sane(v, 50, 5000)) out.add(Math.round(v * 100) / 100); }
+  return [...out];
+}
+
 /** the page's candidates, or nothing if the page cannot be read */
 async function goldPage() {
   try {
     const res = await get('https://dubaicityofgold.com/');
     if (!res.ok) throw new Error(`http ${res.status}`);
-    return { cands: goldCandidates(await res.text()), from: 'dubaicityofgold.com' };
+    const html = await res.text();
+    return { cands: goldCandidates(html), c22: gold22Candidates(html), from: 'dubaicityofgold.com' };
   } catch (e) {
     console.log('gold: page —', e.message);
     return null;
@@ -560,6 +577,7 @@ try {
 
 /* --- gold --- */
 let goldToday = {};
+let gold22 = cur.gold22 || null;
 try {
   const page = await goldPage();
   let spot = [], spotFrom = '';
@@ -636,6 +654,23 @@ try {
   }
   if (todayV) series.gold.rows = merge(series.gold.rows, [[today, todayV]]);
 
+  /* 22K, for the pavan price. It must sit where 22K normally sits against
+     24K (about 92.6%); otherwise the last known ratio is used instead. */
+  const lastRatio = (cur.gold22 && cur.gold22.ratio) || 0.926;
+  let g22 = null;
+  if (pick && page && page.c22) {
+    for (const v of page.c22) {
+      const r = v / pick.v;
+      if (r < 0.89 || r > 0.95) continue;
+      if (!g22 || Math.abs(r - lastRatio) < Math.abs(g22 / pick.v - lastRatio)) g22 = v;
+    }
+  }
+  if (todayV) {
+    gold22 = g22
+      ? { d: today, v: g22, ratio: +(g22 / todayV).toFixed(4), from: 'page' }
+      : { d: today, v: Math.round(todayV * lastRatio * 100) / 100, ratio: lastRatio, from: 'ratio' };
+  }
+
   goldToday = {
     at: today,
     page: cands.map((c) => ({ v: c.v, ctx: c.ctx.slice(0, 110) })),
@@ -667,6 +702,8 @@ if (!Object.keys(sources).length && !Object.values(series).some((s) => s.rows.le
       sources,
       notes: { goldHistory: goldNotes, goldToday },
       series,
+      /* today's 22K rate, AED per gram — 8 g of it is a pavan */
+      gold22,
       events,
       /* kept so an app that has not updated yet still finds its data */
       unit: 'AED per gram',

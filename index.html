@@ -125,6 +125,16 @@
   }
   .today-doses::-webkit-scrollbar{display:none}
   .today-doses .none{color:var(--ink-2); font-size:13px}
+  /* two small figures under the date: how long since the last tab, and the
+     usual gap between days you take one */
+  .today-stats{display:flex; gap:6px; margin-top:7px; flex-wrap:wrap}
+  .today-stat{
+    flex:1 1 0; min-width:0; background:var(--tap); border-radius:10px; padding:6px 10px;
+    display:flex; flex-direction:column; gap:1px;
+  }
+  .today-stat .k{font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2)}
+  .today-stat .v{font-size:14px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .today-stat .v small{font-size:11.5px; font-weight:500; color:var(--ink-2)}
   .dose-chip{flex:0 0 auto}
   .dose-chip{
     display:inline-flex; align-items:center; gap:5px; background:var(--tap);
@@ -320,7 +330,7 @@
     border:1px solid var(--line); padding:13px 15px; flex:0 0 auto;
   }
   .tabbar{
-    flex:0 0 auto; display:grid; grid-template-columns:repeat(6,1fr);
+    display:grid; grid-template-columns:repeat(6,1fr);
     background:var(--card); border:1px solid var(--line); border-radius:18px;
     box-shadow:var(--shadow); overflow:hidden;
   }
@@ -333,6 +343,27 @@
   .tabbar button.on{color:var(--accent); background:var(--accent-soft)}
   .tabbar button.tab-off{display:none}
   .tabbar button:active{filter:brightness(.95)}
+  /* the More button and the little panel of extra apps that opens above it */
+  .tabwrap{position:relative; flex:0 0 auto}
+  .tabbar button.tab-more svg{transition:transform .2s}
+  .tabbar button.tab-more.open svg{transform:rotate(180deg)}
+  .more-pop{
+    position:absolute; right:0; bottom:calc(100% + 8px); z-index:30; min-width:190px; max-width:100%;
+    background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow), 0 10px 30px rgba(0,0,0,.14);
+    padding:8px; display:none;
+  }
+  .more-pop.show{display:block; animation:morein .16s ease-out}
+  @keyframes morein{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  .more-pop .more-title{font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); padding:3px 8px 6px}
+  .more-pop button{
+    display:flex; align-items:center; gap:10px; width:100%; border:0; background:transparent; font:inherit;
+    font-size:14.5px; font-weight:600; color:var(--ink); padding:10px 10px; border-radius:11px; cursor:pointer; text-align:left;
+  }
+  .more-pop button:active{background:var(--tap)}
+  .more-pop button.on{background:var(--accent-soft); color:var(--accent)}
+  .more-pop button svg{flex:0 0 auto; color:var(--ink-2)}
+  .more-pop button.on svg{color:var(--accent)}
+  .more-pop .more-hint{font-size:11.5px; color:var(--ink-2); padding:6px 8px 2px; border-top:1px solid var(--line); margin-top:4px}
 
   /* ---------- to-do tab ---------- */
   .cat-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
@@ -850,6 +881,8 @@
   .rate-val b{font-size:23px; font-weight:800; letter-spacing:-.7px; line-height:1.1}
   .rate-val i{font-style:normal; font-size:11px; font-weight:700; color:var(--ink-2)}
   .rate-alt{display:block; font-size:11.5px; color:var(--ink-2); font-weight:600; margin-top:1px}
+  .rate-pavan{display:block; font-size:11.5px; color:var(--ink); font-weight:700; margin-top:2px}
+  .rate-pavan i{font-style:normal; font-weight:600; color:var(--ink-2)}
   .rate-right{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:3px}
   .rate-chg{font-size:11.5px; font-weight:800; letter-spacing:-.1px; color:var(--ink-2)}
   .rate-chg.up{color:var(--up)} .rate-chg.down{color:var(--down)}
@@ -963,7 +996,7 @@
       DayLog
     </div>
     <div class="top-right">
-      <div class="ver" id="appVer">v10.1</div>
+      <div class="ver" id="appVer">v10.4</div>
       <button class="iconbtn" id="setBtn" aria-label="Settings">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
@@ -979,6 +1012,7 @@
       </div>
       <div class="month-count" id="monthCount"></div>
     </div>
+    <div class="today-stats" id="todayStats"></div>
     <div class="today-doses" id="todayDoses"></div>
     <div class="med-row" id="medRowToday" aria-label="Choose medicine"></div>
     <div class="med-add-row" id="medAddToday">
@@ -1160,6 +1194,8 @@
   </div>
 
 
+  <div class="tabwrap">
+  <div class="more-pop" id="morePop" role="menu" aria-label="More apps"></div>
   <nav class="tabbar">
     <button id="tab-meds" class="on" aria-label="Medicines">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
@@ -1189,7 +1225,12 @@
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>
       Cars
     </button>
+    <button id="tab-more" class="tab-more" aria-label="More apps" aria-haspopup="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+      More
+    </button>
   </nav>
+  </div>
 
 </div>
 
@@ -1267,6 +1308,10 @@
     <div><div class="set-name">Tabs to show</div><div class="set-sub">Hide the ones you don't use</div></div>
   </div>
   <div class="tabtoggles" id="tabToggles"></div>
+  <div class="set-row">
+    <div><div class="set-name">Keep under More</div><div class="set-sub">Ones you use now and then sit behind the More arrow on the bar</div></div>
+  </div>
+  <div class="tabtoggles" id="moreToggles"></div>
   <button class="set-test" id="testNotif">Send a test notification</button>
   <div class="set-row" style="border-top:1px solid var(--line); margin-top:12px">
     <div><div class="set-name">Your data</div><div class="set-sub">Save a copy you keep, or restore one</div></div>
@@ -1356,10 +1401,10 @@
     'todos-v1', 'todo-cats-v1',
     'routines-v1', 'routine-groups-v1', 'routine-log-v1',
     'dot-log-v1', 'dot-gap-excl-v1',
-    'gold-hist-v1', 'gold-state-v1', 'btc-hist-v1', 'inr-hist-v1', 'dxy-hist-v1', 'rate-open-v1', 'rate-notes-v1', 'rate-auto-v1', 'lib-items-v1', 'lib-shelves-v1',
+    'gold-hist-v1', 'gold-state-v1', 'btc-hist-v1', 'inr-hist-v1', 'dxy-hist-v1', 'rate-open-v1', 'rate-notes-v1', 'rate-auto-v1', 'gold22-v1', 'lib-items-v1', 'lib-shelves-v1',
     'lib-topics-v1', 'lib-view-v1', 'lib-group-v1', 'lib-shelf-v1',
     'cars-v1', 'car-recs-v1', 'car-sel-v1',
-    'settings-v1', 'active-tab-v1', 'tabs-hidden-v1', 'last-backup-v1'
+    'settings-v1', 'active-tab-v1', 'tabs-hidden-v1', 'tabs-more-v1', 'last-backup-v1'
   ];
   /* Keys that hold things you actually typed. The backup is scored on these,
      so a wiped app can never overwrite a good backup with an empty one. */
@@ -1617,6 +1662,33 @@
       n === 0 ? 'No tabs this month' : n + (n===1?' tab':' tabs') + ' this month';
   }
 
+  /* ---------- render: last tab and average gap ----------
+     Counted in days between the days you took something, so two tabs on one
+     day count as one day. The average covers your whole history. */
+  function dayNum(k){ var a = k.split('-'); return Math.round(Date.UTC(+a[0], a[1]-1, +a[2]) / 864e5); }
+  function renderGapStats(){
+    var box = document.getElementById('todayStats');
+    if(!box) return;
+    var days = Object.keys(log).filter(function(k){ return log[k] && log[k].length; }).sort();
+    if(!days.length){ box.innerHTML = ''; return; }
+    var today = dayNum(todayKey());
+    var lastK = days[days.length - 1], ago = today - dayNum(lastK);
+    var ld = new Date(lastK + 'T12:00:00');
+    var lastTxt = ago <= 0 ? 'Today' : ago === 1 ? 'Yesterday'
+      : ago + ' days ago';
+    var lastSub = ago <= 1 ? '' : ' · ' + DAYS[ld.getDay()].slice(0,3) + ' ' + ld.getDate() + ' ' + MONTHS[ld.getMonth()].slice(0,3);
+    var avgTxt;
+    if(days.length < 2) avgTxt = '— <small>needs 2 days</small>';
+    else{
+      var avg = (dayNum(lastK) - dayNum(days[0])) / (days.length - 1);
+      var r = Math.round(avg * 10) / 10;
+      avgTxt = (r % 1 ? r.toFixed(1) : r) + (r === 1 ? ' day' : ' days');
+    }
+    box.innerHTML =
+      '<div class="today-stat"><span class="k">Last tab' + lastSub + '</span><span class="v">' + lastTxt + '</span></div>' +
+      '<div class="today-stat"><span class="k">Avg gap</span><span class="v">' + avgTxt + '</span></div>';
+  }
+
   /* ---------- render: today card ---------- */
   function renderToday(){
     var d = new Date();
@@ -1634,6 +1706,7 @@
       }).join('');
     }
     document.getElementById('safetyNote').classList.toggle('show', doses.length >= 4);
+    renderGapStats();
   }
 
   /* ---------- render: medicine choice chips ---------- */
@@ -1960,28 +2033,79 @@
     var v = TABS.filter(function(t){ return hiddenTabs.indexOf(t) < 0; });
     return v.length ? v : ['meds'];               /* never leave the bar empty */
   }
+  /* Tabs you use now and then live behind the More arrow instead of on the
+     bar. Cars starts there. */
+  var MORE_KEY = 'tabs-more-v1';
+  var moreTabs = loadJSON(MORE_KEY, null, null);
+  if(!Array.isArray(moreTabs)) moreTabs = ['car'];
+  function saveMore(){ try{ localStorage.setItem(MORE_KEY, JSON.stringify(moreTabs)); }catch(e){} }
+  function barTabs(){
+    var vis = visibleTabs();
+    var b = vis.filter(function(t){ return moreTabs.indexOf(t) < 0; });
+    return b.length ? b : [vis[0]];               /* the bar always keeps one */
+  }
+  function moreList(){
+    var b = barTabs();
+    return visibleTabs().filter(function(t){ return b.indexOf(t) < 0; });
+  }
+
   var activeTab = 'meds';
   function showTab(name){
-    var vis = visibleTabs();
+    var vis = visibleTabs(), bar = barTabs(), more = moreList();
     if(vis.indexOf(name) < 0) name = vis[0];
     activeTab = name;
     TABS.forEach(function(t){
       document.getElementById('page-'+t).classList.toggle('hide', t !== name);
       var btn = document.getElementById('tab-'+t);
       btn.classList.toggle('on', t === name);
-      btn.classList.toggle('tab-off', vis.indexOf(t) < 0);
+      btn.classList.toggle('tab-off', bar.indexOf(t) < 0);
     });
-    document.querySelector('.tabbar').style.gridTemplateColumns = 'repeat(' + vis.length + ',1fr)';
+    var mb = document.getElementById('tab-more');
+    mb.classList.toggle('tab-off', !more.length);
+    mb.classList.toggle('on', more.indexOf(name) > -1);   /* lit while you are in one of them */
+    document.querySelector('.tabbar').style.gridTemplateColumns =
+      'repeat(' + (bar.length + (more.length ? 1 : 0)) + ',1fr)';
+    closeMore();
     try{ localStorage.setItem(TAB_KEY, name); }catch(e){}
   }
   TABS.forEach(function(t){
     document.getElementById('tab-'+t).addEventListener('click', function(){ showTab(t); });
   });
+
+  /* ---------- the More panel ---------- */
+  var morePop = document.getElementById('morePop');
+  function closeMore(){
+    morePop.classList.remove('show');
+    document.getElementById('tab-more').classList.remove('open');
+  }
+  function openMore(){
+    morePop.innerHTML = '<div class="more-title">More</div>' + moreList().map(function(t){
+      var icon = document.getElementById('tab-'+t).querySelector('svg').outerHTML;
+      return '<button data-t="'+t+'" role="menuitem" class="'+(t === activeTab ? 'on' : '')+'">'+icon+TAB_NAMES[t]+'</button>';
+    }).join('') + '<div class="more-hint">Choose what goes here in Settings</div>';
+    morePop.classList.add('show');
+    document.getElementById('tab-more').classList.add('open');
+  }
+  document.getElementById('tab-more').addEventListener('click', function(e){
+    e.stopPropagation();
+    if(morePop.classList.contains('show')) closeMore(); else openMore();
+  });
+  morePop.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('button[data-t]');
+    if(b) showTab(b.getAttribute('data-t'));
+  });
+  document.addEventListener('click', function(){ if(morePop.classList.contains('show')) closeMore(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMore(); });
+
   function renderTabToggles(){
     var box = document.getElementById('tabToggles');
-    if(!box) return;
-    box.innerHTML = TABS.map(function(t){
+    if(box) box.innerHTML = TABS.map(function(t){
       return '<button data-t="'+t+'" class="'+(hiddenTabs.indexOf(t) < 0 ? 'on' : '')+'">'+TAB_NAMES[t]+'</button>';
+    }).join('');
+    var mbox = document.getElementById('moreToggles');
+    if(mbox) mbox.innerHTML = visibleTabs().map(function(t){
+      return '<button data-t="'+t+'" class="'+(moreTabs.indexOf(t) > -1 ? 'on' : '')+'">'+TAB_NAMES[t]+'</button>';
     }).join('');
   }
   document.getElementById('tabToggles').addEventListener('click', function(e){
@@ -1995,6 +2119,19 @@
       hiddenTabs.push(t);
     }
     saveHidden(); renderTabToggles(); showTab(activeTab);
+  });
+  document.getElementById('moreToggles').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    var t = btn.getAttribute('data-t');
+    var i = moreTabs.indexOf(t);
+    if(i > -1) moreTabs.splice(i, 1);
+    else{
+      var left = visibleTabs().filter(function(x){ return x !== t && moreTabs.indexOf(x) < 0; });
+      if(!left.length){ toast('Keep at least one tab on the bar'); return; }
+      moreTabs.push(t);
+    }
+    saveMore(); renderTabToggles(); showTab(activeTab);
   });
   (function(){
     var last = null;
@@ -3730,6 +3867,25 @@
     var r = latest('inr');
     return r ? r.v : 0;
   }
+  /* A pavan is 8 g of 22K. The morning job reads today's 22K rate off the
+     same Dubai page; on a day it has none, 22K is taken at its usual share
+     of the 24K price (about 92.6%). */
+  var G22_KEY = 'gold22-v1';
+  var gold22 = loadJSON(G22_KEY, null, null);
+  function pavanInr(){
+    var g = latest('gold'), inr = inrPerAed();
+    if(!g || !inr) return 0;
+    var per22 = (gold22 && gold22.d === g.d && gold22.v) ? gold22.v
+      : g.v * ((gold22 && gold22.ratio) || 0.926);
+    return per22 * 8 * inr;
+  }
+  function pavanLine(){
+    var v = pavanInr();
+    if(!v) return '';
+    return '<span class="rate-pavan">1 pavan <i>(8 g · 22K)</i> ₹' +
+      Math.round(v).toLocaleString('en-IN') + '</span>';
+  }
+
   /* the line under each price: the same figure in the other two currencies */
   function altLine(k, v){
     if(k === 'gold' || k === 'btc'){
@@ -3811,6 +3967,7 @@
           '<span class="rate-name">'+c.name+'</span>' +
           '<span class="rate-val"><b>'+val+'</b><i>'+c.unit+'</i></span>' +
           '<span class="rate-alt">'+alt+'</span>' +
+          (c.k === 'gold' && last ? pavanLine() : '') +
         '</span>' +
         '<span class="rate-right">'+changeChip(c.k)+sparkSVG(c.k)+'</span>' +
         '<span class="rate-caret">'+CARET+'</span>' +
@@ -4279,6 +4436,10 @@
           try{ localStorage.setItem(RATE_AUTO_KEY, JSON.stringify(autoEv)); }catch(err){}
         }
         if(S.dxy && mergeRows(H.dxy, S.dxy.rows)) saveRate('dxy');
+        if(j.gold22 && j.gold22.v > 0){
+          gold22 = j.gold22;
+          try{ localStorage.setItem(G22_KEY, JSON.stringify(gold22)); }catch(err){}
+        }
         renderRates();
       })
       .catch(function(){})
