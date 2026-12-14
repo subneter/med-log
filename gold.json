@@ -1,31 +1,26 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "usdAed": 3.6725,
   "sources": {
     "dxy": "ECB via Frankfurter",
     "inr": "ECB via Frankfurter",
     "btc": "CryptoCompare / Coinbase",
     "goldHistory": "NBP daily fixing",
-    "gold": "dubaicityofgold.com"
+    "gold": "spot price × usual Dubai premium"
   },
   "notes": {
     "goldHistory": [
       {
         "src": "nbp",
-        "n": 755
+        "n": 754
       }
     ],
     "goldToday": {
-      "at": "2026-12-13",
-      "page": [
-        {
-          "v": 449.75,
-          "ctx": "ail jewellery price &middot; AED / Gram 24K 449.75 22K 416.25 21K 399.25 18"
-        }
-      ],
-      "picked": 449.75,
-      "used": 449.75,
-      "expected": 446.62,
+      "at": "2026-12-14",
+      "page": [],
+      "picked": null,
+      "used": 444.17,
+      "expected": 444.17,
       "usualPremium": 1.37,
       "repaired": []
     }
@@ -3234,6 +3229,10 @@
         {
           "d": "2026-12-13",
           "v": 449.75
+        },
+        {
+          "d": "2026-12-14",
+          "v": 444.17
         }
       ]
     },
@@ -8179,7 +8178,11 @@
         },
         {
           "d": "2026-12-13",
-          "v": 175537
+          "v": 174695
+        },
+        {
+          "d": "2026-12-14",
+          "v": 171577
         }
       ]
     },
@@ -11346,6 +11349,10 @@
         {
           "d": "2026-12-11",
           "v": 25.17
+        },
+        {
+          "d": "2026-12-14",
+          "v": 25.1
         }
       ]
     },
@@ -14512,6 +14519,10 @@
         {
           "d": "2026-12-11",
           "v": 105.19
+        },
+        {
+          "d": "2026-12-14",
+          "v": 105.81
         }
       ]
     }
@@ -14983,11 +14994,18 @@
       "at": "2026-12-11",
       "v": 2
     },
+    "dxy|2026-12-14": {
+      "t": "U.S. Dollar Tests Yearly Highs As Rally Continues: Analysis For EUR/USD, GBP/USD, USD/CAD, USD/JPY",
+      "src": "FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNdGk3U0dPeVEtTkZacTd1UUpOWlUweVJlQjNlbTlzMWJZbEE2VXhBUFZEendhV3BzbkdNU1M1dXlqSXdkc0VNb0toeVMtVnNYU1dRS3ZVSlp3WW5YT1VMdFdMLUNQaVFfek5fT2FxZzVjUDZrM3B3SXQyeUJhT1ZOTF9jbmFpRzcwaGhiRFRULU9LMTNfNmJmdkQ4OHphTFhjc0dTcmFPOEpSRkhnSGxBakJCNFpGakpjaEFyZm5NOU1NcHJRaVRCZGFVd2Nyb054QkY5aFhWRkFadHdpMGw0?oc=5",
+      "at": "2026-12-14",
+      "v": 2
+    },
     "_meta": {
-      "at": "2026-12-13",
-      "wanted": 52,
-      "looked": 0,
-      "found": 0,
+      "at": "2026-12-14",
+      "wanted": 53,
+      "looked": 1,
+      "found": 1,
       "none": 0,
       "errors": 0
     }
@@ -18194,6 +18212,10 @@
     {
       "d": "2026-12-13",
       "v": 449.75
+    },
+    {
+      "d": "2026-12-14",
+      "v": 444.17
     }
   ],
   "btc": [
@@ -23135,7 +23157,11 @@
     },
     {
       "d": "2026-12-13",
-      "v": 175537
+      "v": 174695
+    },
+    {
+      "d": "2026-12-14",
+      "v": 171577
     }
   ]
 }
