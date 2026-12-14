@@ -8182,7 +8182,7 @@
         },
         {
           "d": "2026-12-14",
-          "v": 171577
+          "v": 171513
         }
       ]
     },
@@ -14527,6 +14527,12 @@
       ]
     }
   },
+  "gold22": {
+    "d": "2026-12-14",
+    "v": 411.3,
+    "ratio": 0.926,
+    "from": "ratio"
+  },
   "events": {
     "gold|2026-02-02": {
       "t": "'Unprecedented' Crash Sees Gold Sink 21% from Record High, Silver Price Drops 40%",
@@ -15004,8 +15010,8 @@
     "_meta": {
       "at": "2026-12-14",
       "wanted": 53,
-      "looked": 1,
-      "found": 1,
+      "looked": 0,
+      "found": 0,
       "none": 0,
       "errors": 0
     }
@@ -23161,7 +23167,7 @@
     },
     {
       "d": "2026-12-14",
-      "v": 171577
+      "v": 171513
     }
   ]
 }
