@@ -947,6 +947,13 @@
   .gchart-wrap{position:relative; margin-top:2px}
   .gchart{display:block; width:100%; height:auto; touch-action:pan-y}
   .gchart .gline{fill:none; stroke:var(--series); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round}
+  /* stretches worked out from the world price rather than a published Dubai rate */
+  .gchart .gline.est{stroke:var(--ink-2); opacity:.55; stroke-width:1.8}
+  .gtip.est{color:var(--ink-2)}
+  .rate-asof{font-style:normal; font-size:11px; font-weight:700; color:var(--ink-2); background:var(--tap); border-radius:999px; padding:1px 7px; margin-left:6px}
+  .rate-ker{display:block; font-size:12px; color:var(--ink); font-weight:700; margin-top:2px}
+  .rate-ker i{font-style:normal; font-weight:600; color:var(--ink-2)}
+  .rate-ker .up{color:var(--up, #16a34a)} .rate-ker .down{color:var(--down, #dc2626)}
   .gchart .garea{fill:url(#gfade); stroke:none}
   .gchart .gdot{fill:var(--series); stroke:var(--card); stroke-width:2.5}
   .gchart .gcross{stroke:var(--ink-2); stroke-width:1; stroke-dasharray:3 3; opacity:.75}
@@ -996,7 +1003,7 @@
       DayLog
     </div>
     <div class="top-right">
-      <div class="ver" id="appVer">v10.4</div>
+      <div class="ver" id="appVer">v10.5</div>
       <button class="iconbtn" id="setBtn" aria-label="Settings">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
@@ -1401,7 +1408,7 @@
     'todos-v1', 'todo-cats-v1',
     'routines-v1', 'routine-groups-v1', 'routine-log-v1',
     'dot-log-v1', 'dot-gap-excl-v1',
-    'gold-hist-v1', 'gold-state-v1', 'btc-hist-v1', 'inr-hist-v1', 'dxy-hist-v1', 'rate-open-v1', 'rate-notes-v1', 'rate-auto-v1', 'gold22-v1', 'lib-items-v1', 'lib-shelves-v1',
+    'gold-hist-v1', 'gold-state-v1', 'btc-hist-v1', 'inr-hist-v1', 'dxy-hist-v1', 'rate-open-v1', 'rate-notes-v1', 'rate-auto-v1', 'gold22-v1', 'gold-est-v1', 'kerala-hist-v1', 'lib-items-v1', 'lib-shelves-v1',
     'lib-topics-v1', 'lib-view-v1', 'lib-group-v1', 'lib-shelf-v1',
     'cars-v1', 'car-recs-v1', 'car-sel-v1',
     'settings-v1', 'active-tab-v1', 'tabs-hidden-v1', 'tabs-more-v1', 'last-backup-v1'
@@ -3659,7 +3666,7 @@
      thousands and an index near a hundred share no scale worth sharing. */
   var RATES = [
     { k:'gold', key:'gold-hist-v1', name:'24K Gold · Dubai', unit:'AED / gram',
-      dp:2, lo:50, hi:5000, hint:'AED per gram (24K)', src:'dubaicityofgold.com' },
+      dp:2, lo:50, hi:5000, hint:'AED per gram (24K)', src:'Dubai Gold and Jewellery Group rates' },
     { k:'btc',  key:'btc-hist-v1',  name:'Bitcoin', unit:'AED / coin',
       dp:0, lo:1000, hi:100000000, hint:'AED per bitcoin', src:'CoinGecko' },
     { k:'inr',  key:'inr-hist-v1',  name:'Rupee', unit:'₹ / dirham',
@@ -3674,6 +3681,15 @@
 
   var H = {}, memH = {};
   RATES.forEach(function(c){ H[c.k] = loadJSON(c.key, null, memH[c.k]) || []; });
+  /* Gold days worked out from the world price (no published Dubai rate):
+     they are drawn grey and never shown as the price. */
+  var GOLD_EST_KEY = 'gold-est-v1';
+  var goldEst = {};
+  (loadJSON(GOLD_EST_KEY, [], null) || []).forEach(function(d){ goldEst[d] = 1; });
+  function rowEst(k, r){ return k === 'gold' && !!r && !r.m && !r.l && !!goldEst[r.d]; }
+  /* Kerala's 22K rate per gram (AKGSMA), from the morning job */
+  var KER_KEY = 'kerala-hist-v1';
+  var kerala = loadJSON(KER_KEY, [], null) || [];
   /* fill in any seed day we don't already hold, keeping everything collected */
   (function mergeSeed(){
     if(H.gold.length) return;          /* only ever a starting point for an empty app */
@@ -3837,14 +3853,18 @@
   function putRate(k, dateKey, val, manual){
     var h = H[k], i;
     for(i = 0; i < h.length; i++){
-      if(h[i].d === dateKey){ h[i].v = val; h[i].m = !!manual; saveRate(k); return; }
+      if(h[i].d === dateKey){ h[i].v = val; h[i].m = !!manual; h[i].l = !manual; saveRate(k); return; }
     }
-    h.push({ d: dateKey, v: val, m: !!manual });
+    h.push({ d: dateKey, v: val, m: !!manual, l: !manual });
     h.sort(function(a, b){ return a.d < b.d ? -1 : 1; });
-    while(h.length > 1300) h.shift();
+    while(h.length > 6000) h.shift();
     saveRate(k);
   }
-  function latest(k){ var h = H[k]; return h.length ? h[h.length - 1] : null; }
+  function latest(k){
+    var h = H[k];
+    for(var i = h.length - 1; i >= 0; i--) if(!rowEst(k, h[i])) return h[i];
+    return null;
+  }
 
   /* ---------- the numbers, written out ---------- */
   function money(n, d){
@@ -3879,6 +3899,18 @@
       : g.v * ((gold22 && gold22.ratio) || 0.926);
     return per22 * 8 * inr;
   }
+  function keralaLine(){
+    if(!kerala.length) return '';
+    var r = kerala[kerala.length - 1], p = kerala.length > 1 ? kerala[kerala.length - 2] : null;
+    var pav = Math.round(r.v * 8);
+    var chg = '';
+    if(p){
+      var dlt = pav - Math.round(p.v * 8);
+      if(dlt) chg = ' <span class="'+(dlt > 0 ? 'up' : 'down')+'">'+(dlt > 0 ? '▲' : '▼')+' ₹'+Math.abs(dlt).toLocaleString('en-IN')+'</span>';
+    }
+    return '<span class="rate-ker">1 pavan · Kerala ₹' + pav.toLocaleString('en-IN') + chg +
+      (r.d === todayKey() ? '' : ' <i>· ' + fmtShort(parseKey(r.d)) + '</i>') + '</span>';
+  }
   function pavanLine(){
     var v = pavanInr();
     if(!v) return '';
@@ -3901,8 +3933,8 @@
     var A = H[k];
     if(!A.length) return [];
     var h = A.slice().sort(function(a, b){ return a.d < b.d ? -1 : 1; });
-    var have = {}, i;
-    for(i = 0; i < h.length; i++) have[h[i].d] = h[i].v;
+    var have = {}, estOf = {}, i;
+    for(i = 0; i < h.length; i++){ have[h[i].d] = h[i].v; estOf[h[i].d] = rowEst(k, h[i]); }
     var last = parseKey(h[h.length - 1].d), today = midnight();
     var endD = last > today ? last : today, startD;
     var range = ranges[k];
@@ -3912,13 +3944,13 @@
       var firstD = parseKey(h[0].d);
       if(startD < firstD) startD = firstD;
     }
-    var out = [], cur = null;
-    for(i = 0; i < h.length; i++){ if(parseKey(h[i].d) <= startD) cur = h[i].v; else break; }
+    var out = [], cur = null, curEst = false;
+    for(i = 0; i < h.length; i++){ if(parseKey(h[i].d) <= startD){ cur = h[i].v; curEst = estOf[h[i].d]; } else break; }
     var d = new Date(startD.getTime()), guard = 0;
-    while(d <= endD && guard++ < 1600){
+    while(d <= endD && guard++ < 6000){
       var key = keyOf(d);
-      if(key in have){ cur = have[key]; out.push({ d:key, v:cur, real:true }); }
-      else if(cur !== null){ out.push({ d:key, v:cur, real:false }); }
+      if(key in have){ cur = have[key]; curEst = estOf[key]; out.push({ d:key, v:cur, real:true, est:curEst }); }
+      else if(cur !== null){ out.push({ d:key, v:cur, real:false, est:curEst }); }
       d = addDays(d, 1);
     }
     if(out.length >= 2) return out;
@@ -3943,7 +3975,7 @@
       '<path d="'+d+'"/><circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="2"/></svg>';
   }
   function changeChip(k){
-    var h = H[k];
+    var h = H[k].filter(function(r){ return !rowEst(k, r); });
     if(h.length < 2) return '<span class="rate-chg">new</span>';
     var a = h[h.length - 2].v, b = h[h.length - 1].v;
     var pct = ((b - a) / a) * 100;
@@ -3965,18 +3997,19 @@
         '<span class="rate-dot"></span>' +
         '<span class="rate-main">' +
           '<span class="rate-name">'+c.name+'</span>' +
-          '<span class="rate-val"><b>'+val+'</b><i>'+c.unit+'</i></span>' +
-          '<span class="rate-alt">'+alt+'</span>' +
-          (c.k === 'gold' && last ? pavanLine() : '') +
+          '<span class="rate-val"><b>'+val+'</b><i>'+c.unit+'</i>' +
+            (c.k === 'gold' && last && last.d !== todayKey() ? '<i class="rate-asof">'+fmtShort(parseKey(last.d))+'</i>' : '') +
+          '</span>' +
+          (c.k === 'gold' ? keralaLine() : '<span class="rate-alt">'+alt+'</span>') +
         '</span>' +
         '<span class="rate-right">'+changeChip(c.k)+sparkSVG(c.k)+'</span>' +
         '<span class="rate-caret">'+CARET+'</span>' +
       '</button>' +
       '<div class="rate-body">' +
         '<div class="range-row" data-range="'+c.k+'">' +
-          [7,30,90,180,365,0].map(function(r){
+          [7,30,180,365,1826,3652,0].map(function(r){
             return '<button data-r="'+r+'"'+(ranges[c.k] === r ? ' class="on"' : '')+'>' +
-              (r === 7 ? '7D' : r === 30 ? '1M' : r === 90 ? '3M' : r === 180 ? '6M' : r === 365 ? '1Y' : 'All') +
+              (r === 7 ? '7D' : r === 30 ? '1M' : r === 180 ? '6M' : r === 365 ? '1Y' : r === 1826 ? '5Y' : r === 3652 ? '10Y' : 'All') +
               '</button>';
           }).join('') +
         '</div>' +
@@ -4020,7 +4053,8 @@
     if(metaEl){
       metaEl.textContent = last
         ? (H[k].length + ' days recorded · last ' + fmtShort(parseKey(last.d)) +
-           (last.d === todayKey() ? '' : ' · not updated today') + ' · ' + c.src)
+           (last.d === todayKey() ? '' : ' · not updated today') + ' · ' + c.src +
+           (k === 'gold' ? ' · grey line = estimated from the world price, not a published Dubai rate' : ''))
         : 'Nothing recorded yet';
     }
     var s = series(k);
@@ -4031,6 +4065,12 @@
       if(evsEl) evsEl.innerHTML = '';
       return;
     }
+    /* years of daily points are more than a phone-width line can show */
+    if(s.length > 900){
+      var step = Math.ceil(s.length / 900);
+      s = s.filter(function(p, i){ return i % step === 0 || i === s.length - 1; });
+    }
+    var anyEst = s.some(function(p){ return p.est; });
     var multiYear = s[0].d.slice(0, 4) !== s[s.length - 1].d.slice(0, 4);
     var marks = bigMoves(s);
     var W = 320, Ht = 124, PL = 44, PR = 8, PT = 12, PB = 17;
@@ -4048,6 +4088,13 @@
 
     var pts = s.map(function(r, i){ return x(i).toFixed(1) + ' ' + y(r.v).toFixed(1); });
     var line = 'M' + pts.join(' L');
+    /* the published stretches in colour, the estimated ones grey */
+    var pubD = '', estD = '', mode = null;
+    for(var si = 1; si < s.length; si++){
+      var e = !!(s[si].est || s[si - 1].est);
+      if(e !== mode){ if(e) estD += 'M' + pts[si - 1]; else pubD += 'M' + pts[si - 1]; mode = e; }
+      if(e) estD += ' L' + pts[si]; else pubD += ' L' + pts[si];
+    }
     var area = line + ' L' + x(s.length - 1).toFixed(1) + ' ' + (Ht - PB) + ' L' + PL + ' ' + (Ht - PB) + ' Z';
     var lastI = s.length - 1, lastV = s[lastI].v;
     var gid = 'fade-' + k, refY = y(lastV);
@@ -4071,7 +4118,8 @@
         '</linearGradient></defs>' +
         ticks +
         '<path class="garea" style="fill:url(#'+gid+')" d="'+area+'"/>' +
-        '<path class="gline" d="'+line+'"/>' + ref +
+        (estD ? '<path class="gline est" d="'+estD+'"/>' : '') +
+        (pubD ? '<path class="gline" d="'+pubD+'"/>' : '') + ref +
         '<line class="gcross" x1="0" y1="'+PT+'" x2="0" y2="'+(Ht-PB)+'" style="display:none"/>' +
         marks.map(function(mk){
           var mx = x(mk.i), my = y(s[mk.i].v);
@@ -4160,7 +4208,8 @@
         tip.style.left = Math.max(33, Math.min(67, pct)) + '%';
       }else{
         tip.textContent = fig(k, s[i].v) + ' · ' + dayLabel(s[i].d, multiYear) +
-          (s[i].real === false ? ' (carried)' : '');
+          (s[i].est ? ' · estimate' : s[i].real === false ? ' (carried)' : '');
+        tip.classList.toggle('est', !!s[i].est);
         tip.classList.remove('wide');
         tip.style.left = (px / W * 100) + '%';
       }
@@ -4396,6 +4445,7 @@
       if(!r || !r.d || !(r.v > 0)) continue;
       if(r.d in at){
         var cur = into[at[r.d]];
+        if(cur.l && goldEst[r.d] && into === H.gold) continue;
         if(!cur.m && cur.v !== r.v){ cur.v = r.v; changed++; }
         continue;
       }
@@ -4436,6 +4486,23 @@
           try{ localStorage.setItem(RATE_AUTO_KEY, JSON.stringify(autoEv)); }catch(err){}
         }
         if(S.dxy && mergeRows(H.dxy, S.dxy.rows)) saveRate('dxy');
+        if(S.gold && Array.isArray(S.gold.est)){
+          goldEst = {};
+          S.gold.est.forEach(function(d){ goldEst[d] = 1; });
+          try{ localStorage.setItem(GOLD_EST_KEY, JSON.stringify(S.gold.est)); }catch(err){}
+          /* a day the job no longer lists was a guess it has since dropped —
+             unless the phone read it or you typed it in */
+          var jobHas = {};
+          (S.gold.rows || []).forEach(function(r){ jobHas[r.d] = 1; });
+          var first = S.gold.rows && S.gold.rows.length ? S.gold.rows[0].d : '';
+          var before = H.gold.length;
+          H.gold = H.gold.filter(function(r){ return r.m || r.l || r.d < first || jobHas[r.d]; });
+          if(H.gold.length !== before) saveRate('gold');
+        }
+        if(S.kerala && Array.isArray(S.kerala.rows) && S.kerala.rows.length){
+          kerala = S.kerala.rows.slice(-400);
+          try{ localStorage.setItem(KER_KEY, JSON.stringify(kerala)); }catch(err){}
+        }
         if(j.gold22 && j.gold22.v > 0){
           gold22 = j.gold22;
           try{ localStorage.setItem(G22_KEY, JSON.stringify(gold22)); }catch(err){}

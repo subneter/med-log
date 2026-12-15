@@ -4,7 +4,8 @@
  * Runs on GitHub's machines, where fetching another site is unrestricted, and
  * writes one plain file next to the app:
  *
- *   gold.json  — four daily series, three years deep:
+ *   gold.json  — four daily series, fifteen years deep (gold from 2013
+ *                where no earlier free daily source answers):
  *                  gold  24K AED per gram (Dubai retail)
  *                  btc   AED per bitcoin
  *                  inr   rupees per dirham
@@ -23,14 +24,14 @@ const get = (url, extra = {}) =>
   fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9', ...extra } });
 
 const AED_PER_USD = 3.6725, GRAMS_PER_OZ = 31.1034768;
-const YEARS = 3;
+const YEARS = 15;
 const DAY = 86400000;
 const iso = (d) => new Date(d).toISOString().slice(0, 10);
 const today = iso(Date.now());
 const since = iso(Date.now() - YEARS * 365.25 * DAY);
 
 /** newest wins, sorted, trimmed */
-function merge(rows, add, keep = 1300) {
+function merge(rows, add, keep = 5600) {
   const map = new Map((rows || []).filter((r) => r && r.d && r.v > 0).map((r) => [r.d, r.v]));
   for (const [d, v] of add) if (v > 0 && isFinite(v)) map.set(d, round(v));
   return [...map.entries()]
@@ -59,11 +60,19 @@ function dxy(r) {
 }
 
 async function ecbSeries() {
-  const url = `https://api.frankfurter.dev/v1/${since}..${today}` +
-              `?base=USD&symbols=INR,PLN,${DXY_BASKET.join(',')}`;
-  const res = await get(url, { accept: 'application/json' });
-  if (!res.ok) throw new Error(`frankfurter ${res.status}`);
-  const rates = (await res.json()).rates || {};
+  /* asked in three-year slices so no single answer is huge */
+  const rates = {};
+  let from = since;
+  while (from <= today) {
+    let to = iso(new Date(from + 'T00:00:00Z').getTime() + 3 * 365 * DAY);
+    if (to > today) to = today;
+    const url = `https://api.frankfurter.dev/v1/${from}..${to}` +
+                `?base=USD&symbols=INR,PLN,${DXY_BASKET.join(',')}`;
+    const res = await get(url, { accept: 'application/json' });
+    if (!res.ok) throw new Error(`frankfurter ${res.status}`);
+    Object.assign(rates, (await res.json()).rates || {});
+    from = iso(new Date(to + 'T00:00:00Z').getTime() + DAY);
+  }
   const inr = [], idx = [], pln = {};
   for (const [d, r] of Object.entries(rates)) {
     if (r.PLN > 0) pln[d] = r.PLN;
@@ -93,25 +102,31 @@ async function ecbLatest() {
 /* ---------------------------------------------------------- 2. bitcoin --- */
 
 async function btcSeries() {
-  /* one call covers the whole window */
+  /* 2000 days a call, walked back until the window is covered */
   try {
-    const res = await get(`https://min-api.cryptocompare.com/data/v2/histoday?fsym=BTC&tsym=USD&limit=1100`,
-      { accept: 'application/json' });
-    if (res.ok) {
+    const out = [];
+    let toTs = Math.floor(Date.now() / 1000);
+    for (let page = 0; page < 4; page++) {
+      const res = await get(`https://min-api.cryptocompare.com/data/v2/histoday?fsym=BTC&tsym=USD&limit=2000&toTs=${toTs}`,
+        { accept: 'application/json' });
+      if (!res.ok) break;
       const rows = (await res.json())?.Data?.Data || [];
-      const out = rows
-        .filter((r) => r.close > 0)
-        .map((r) => [iso(r.time * 1000), r.close * AED_PER_USD])
-        .filter(([, v]) => sane(v, 1000, 1e8));
-      if (out.length > 100) return out;
+      if (!rows.length) break;
+      for (const r of rows) {
+        const v = r.close * AED_PER_USD;
+        if (r.close > 0 && sane(v, 1, 1e8)) out.push([iso(r.time * 1000), v]);
+      }
+      toTs = rows[0].time - 86400;
+      if (iso(toTs * 1000) < since) break;
     }
+    if (out.length > 100) return out.filter(([d]) => d >= since);
   } catch (e) { console.log('btc: cryptocompare —', e.message); }
 
   /* Coinbase hands out 300 candles at a time, so walk back in chunks */
   try {
     const out = [];
     let end = Date.now();
-    for (let page = 0; page < 5; page++) {
+    for (let page = 0; page < 20; page++) {
       const start = end - 300 * DAY;
       const u = `https://api.exchange.coinbase.com/products/BTC-USD/candles` +
                 `?granularity=86400&start=${new Date(start).toISOString()}&end=${new Date(end).toISOString()}`;
@@ -121,7 +136,7 @@ async function btcSeries() {
       if (!Array.isArray(rows) || !rows.length) break;
       for (const c of rows) {
         const v = c[4] * AED_PER_USD;
-        if (sane(v, 1000, 1e8)) out.push([iso(c[0] * 1000), v]);
+        if (sane(v, 1, 1e8)) out.push([iso(c[0] * 1000), v]);
       }
       end = start;
       if (new Date(end) < new Date(since)) break;
@@ -194,6 +209,90 @@ function gold22Candidates(html) {
   return [...out];
 }
 
+/* ------------------------------------------------ real published prices ---
+ * Gold is shown only from prices someone actually published. Every page is
+ * read the same way: tags stripped, then figures picked out of the text.
+ * Each attempt is written to notes.pages in gold.json, because the run logs
+ * cannot be read from where this is maintained. */
+
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const monNum = (m) => MONTHS.indexOf(String(m).slice(0, 3).toLowerCase()) + 1;
+const ymd = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const num = (x) => parseFloat(String(x).replace(/,/g, ''));
+const MON_RE = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?';
+
+function plain(html) {
+  return String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#8377;|&#x20b9;|&#X20B9;|Rs\.?(?=\s?\d)/gi, '₹')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/[|*]/g, ' ')
+    .replace(/\s+/g, ' ');
+}
+
+const pageLog = [];
+async function readPage(label, url) {
+  try {
+    const r = await get(url, { accept: 'text/html,text/markdown,*/*' });
+    if (!r.ok) throw new Error(`http ${r.status}`);
+    const t = await r.text();
+    return t;
+  } catch (e) {
+    pageLog.push({ src: label, err: String(e.message || e).slice(0, 100) });
+    return null;
+  }
+}
+
+/** Gulf News keeps a month of Dubai Gold & Jewellery Group rates in a dated
+ *  table: "14 Dec 2026 446.25 413.25 396.25 339.50 265.00" — 24K, 22K, 21K… */
+function gulfNewsRows(html) {
+  const t = plain(html), out = [];
+  const re = new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s+' + MON_RE + '\\s+(\\d{4})\\s+(\\d{3,4}\\.\\d{1,2})\\s+(\\d{3,4}\\.\\d{1,2})', 'gi');
+  let m;
+  while ((m = re.exec(t))) out.push({ d: ymd(m[3], monNum(m[2]), m[1]), k24: num(m[4]), k22: num(m[5]) });
+  return out;
+}
+
+/** MeltValue's Dubai page: "Updated 14 December 2026 …", "AED 443.00 per
+ *  gram for 24K, AED 410.00 for 22K" */
+function meltDubai(text) {
+  const t = plain(text);
+  const dm = new RegExp('Updated\\s+(\\d{1,2})\\s+' + MON_RE + '\\s+(\\d{4})', 'i').exec(t);
+  const pm = /AED\s*([\d,]+\.\d{1,2})\s*per gram for 24K,?\s*AED\s*([\d,]+\.\d{1,2})\s*for 22K/i.exec(t);
+  if (!dm || !pm) return [];
+  return [{ d: ymd(dm[3], monNum(dm[2]), dm[1]), k24: num(pm[1]), k22: num(pm[2]) }];
+}
+
+/** Kerala, per gram, as the All Kerala Gold and Silver Merchants Association
+ *  sets it each morning. goodreturns lists ten days:
+ *  "Dec 14, 2026 ₹12,846 (-92) ₹11,775 (-85)" — 24K then 22K. */
+function goodreturnsKerala(html) {
+  const t = plain(html), out = [];
+  const re = new RegExp(MON_RE + '\\s+(\\d{1,2}),?\\s+(\\d{4})\\s+₹\\s?([\\d,]{4,7})\\s*(?:\\([^)]*\\))?\\s*₹\\s?([\\d,]{4,7})', 'gi');
+  let m;
+  while ((m = re.exec(t))) out.push({ d: ymd(m[3], monNum(m[1]), m[2]), k24: num(m[4]), k22: num(m[5]) });
+  return out;
+}
+/** MeltValue's Kerala table: "13 Dec 2026 ₹12,938 ₹11,860 ₹94,882" — 24K,
+ *  22K, then the pavan */
+function meltKerala(html) {
+  const t = plain(html), out = [];
+  const re = new RegExp('(\\d{1,2})\\s+' + MON_RE + '\\s+(\\d{4})\\s+₹\\s?([\\d,]{4,7})\\s+₹\\s?([\\d,]{4,7})\\s+₹\\s?([\\d,]{5,8})', 'gi');
+  let m;
+  while ((m = re.exec(t))) {
+    const k22 = num(m[5]), pavan = num(m[6]);
+    if (Math.abs(pavan / (k22 * 8) - 1) > 0.01) continue;
+    out.push({ d: ymd(m[3], monNum(m[2]), m[1]), k24: num(m[4]), k22 });
+  }
+  const dm = new RegExp('Updated\\s+(\\d{1,2})\\s+' + MON_RE + '\\s+(\\d{4})', 'i').exec(t);
+  const hm = /₹\s?([\d,]{4,7})\s*per gram for 24K[^₹]{0,40}₹\s?([\d,]{4,7})\s*for 22K/i.exec(t);
+  if (dm && hm) out.push({ d: ymd(dm[3], monNum(dm[2]), dm[1]), k24: num(hm[1]), k22: num(hm[2]), head: 1 });
+  return out;
+}
+
 /** the page's candidates, or nothing if the page cannot be read */
 async function goldPage() {
   try {
@@ -253,9 +352,10 @@ async function goldSpotSeries(notes, pln) {
     if (!Object.keys(pln || {}).length) throw new Error('no zloty rates');
     const days = Object.keys(pln).sort();
     const out = [];
-    let from = new Date(since + 'T00:00:00Z');
+    /* the fixing only goes back to 2 January 2013 */
+    let from = new Date((since > '2013-01-02' ? since : '2013-01-02') + 'T00:00:00Z');
     const stop = new Date(today + 'T00:00:00Z');
-    for (let slice = 0; slice < 4 && from < stop; slice++) {
+    for (let slice = 0; slice < 16 && from < stop; slice++) {
       let to = new Date(from.getTime() + 360 * DAY);
       if (to > stop) to = stop;
       const r = await get(`https://api.nbp.pl/api/cenyzlota/${iso(from)}/${iso(to)}/?format=json`,
@@ -279,7 +379,7 @@ async function goldSpotSeries(notes, pln) {
   if (rows) return { rows, from: 'NBP daily fixing' };
 
   rows = await tryOne('cryptocompare', async () => {
-    const r = await get('https://min-api.cryptocompare.com/data/v2/histoday?fsym=XAU&tsym=USD&limit=1100',
+    const r = await get('https://min-api.cryptocompare.com/data/v2/histoday?fsym=XAU&tsym=USD&limit=2000',
       { accept: 'application/json' });
     if (!r.ok) throw new Error(`http ${r.status}`);
     const j = await r.json();
@@ -292,7 +392,7 @@ async function goldSpotSeries(notes, pln) {
     for (const sym of ['GC=F', 'XAUUSD=X']) {
       rows = await tryOne(`yahoo ${host} ${sym}`, async () => {
         const r = await get(
-          `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=3y&interval=1d`,
+          `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=15y&interval=1d`,
           { accept: 'application/json' });
         if (!r.ok) throw new Error(`http ${r.status}`);
         const res = (await r.json())?.chart?.result?.[0];
@@ -596,7 +696,9 @@ try {
      usual gap from the last six weeks of stored days — the median, so a
      bad day or two cannot drag it — rather than from today's page figure,
      which is the very number being checked. */
-  const ratios = series.gold.rows
+  const estBefore = new Set(old.gold?.est || []);
+  const pubRows = series.gold.rows.filter((r) => !estBefore.has(r.d));
+  const ratios = (pubRows.length >= 5 ? pubRows : series.gold.rows)
     .filter((r) => r.d < today)
     .slice(-45)
     .map((r) => { const sp = spotOn(r.d); return sp ? r.v / sp : 0; })
@@ -604,37 +706,40 @@ try {
     .sort((a, b) => a - b);
   const lift = ratios.length ? ratios[Math.floor(ratios.length / 2)] : 1;
 
-  /* days not stored yet get spot lifted to the retail level; stored days stay */
-  if (spot.length) {
-    const stored = series.gold.rows.map((r) => [r.d, r.v]);
-    series.gold.rows = merge(merge([], spot.map(([d, v]) => [d, v * lift])), stored);
-  }
-
-  /* Repair the last three weeks: a stored day more than 10% away from what
-     spot says it should be is a misread, not a market move — the largest
-     one-day gold moves on record are about that size, and here it would
-     have to persist. It is replaced in place rather than deleted, so a
-     phone that cached the bad figure is corrected on its next load. */
-  const repaired = [];
-  const since21 = iso(Date.now() - 21 * DAY);
-  for (const r of series.gold.rows) {
-    if (r.d < since21 || r.d >= today) continue;
-    const sp = spotOn(r.d);
-    if (!sp) continue;
-    const e = sp * lift;
-    if (Math.abs(r.v / e - 1) > 0.10) {
-      repaired.push({ d: r.d, was: r.v, now: Math.round(e * 100) / 100 });
-      r.v = Math.round(e * 100) / 100;
+  /* Which stored days are estimates (spot × the usual premium) rather than a
+     published price. Before this was tracked, every stored day counts as one. */
+  const est = new Set(Array.isArray(old.gold?.est) ? old.gold.est
+                       : series.gold.rows.map((r) => r.d));
+  const real = new Map();               /* date -> { k24, k22, src } */
+  const takeReal = (rows, src) => {
+    let n = 0;
+    for (const r of rows) {
+      if (!r.d || r.d > today || r.d < since) continue;
+      if (!sane(r.k24, 50, 5000) || !sane(r.k22, 50, 5000)) continue;
+      const ratio = r.k22 / r.k24;
+      if (ratio < 0.89 || ratio > 0.95) continue;
+      const sp = spotOn(r.d);
+      if (sp && Math.abs(r.k24 / (sp * lift) - 1) > 0.08) continue;
+      if (real.has(r.d)) continue;      /* the first, most trusted source wins */
+      real.set(r.d, { k24: r.k24, k22: r.k22, src });
+      n++;
     }
-  }
+    return n;
+  };
 
-  /* today: the page's figure that agrees with spot and with yesterday */
+  /* 1. Gulf News: a month of dated Dubai Gold & Jewellery Group rates */
+  const gn = await readPage('gulfnews', 'https://gulfnews.com/gold-forex/historical-gold-rates');
+  if (gn) { const rows = gulfNewsRows(gn); pageLog.push({ src: 'gulfnews', rows: rows.length, took: takeReal(rows, 'Gulf News') }); }
+  /* 2. MeltValue, today's Dubai rate */
+  const mv = await readPage('meltvalue-ae', 'https://meltvalue.com/ae/gold-price.md');
+  if (mv) { const rows = meltDubai(mv); pageLog.push({ src: 'meltvalue-ae', rows: rows.length, took: takeReal(rows, 'MeltValue') }); }
+
+  /* 3. dubaicityofgold.com, today only: the 24K figure that agrees with spot,
+        and the 22K figure that sits where 22K usually does against it */
   let spotToday = spotOn(today);
   if (!spotToday) spotToday = await goldSpotNow();
   const expect = spotToday * lift;
-  /* without spot, judge by the past week's median rather than yesterday
-     alone, which may itself be the bad reading */
-  const week = series.gold.rows.filter((r) => r.d < today).slice(-7).map((r) => r.v).sort((x, y) => x - y);
+  const week = series.gold.rows.filter((r) => r.d < today && !est.has(r.d)).slice(-7).map((r) => r.v).sort((x, y) => x - y);
   const prev = week.length ? { v: week[Math.floor(week.length / 2)] } : null;
   const cands = (page && page.cands) || [];
   let pick = null;
@@ -644,46 +749,90 @@ try {
     if (!okSpot || !okPrev) continue;
     if (!pick || Math.abs(c.v - (expect || prev.v)) < Math.abs(pick.v - (expect || prev.v))) pick = c;
   }
-  let todayV = 0;
-  if (pick) {
-    todayV = pick.v;
-    sources.gold = page.from;
-  } else if (expect) {
-    todayV = Math.round(expect * 100) / 100;
-    sources.gold = 'spot price × usual Dubai premium';
-  }
-  if (todayV) series.gold.rows = merge(series.gold.rows, [[today, todayV]]);
-
-  /* 22K, for the pavan price. It must sit where 22K normally sits against
-     24K (about 92.6%); otherwise the last known ratio is used instead. */
-  const lastRatio = (cur.gold22 && cur.gold22.ratio) || 0.926;
   let g22 = null;
   if (pick && page && page.c22) {
     for (const v of page.c22) {
       const r = v / pick.v;
       if (r < 0.89 || r > 0.95) continue;
-      if (!g22 || Math.abs(r - lastRatio) < Math.abs(g22 / pick.v - lastRatio)) g22 = v;
+      if (!g22 || Math.abs(r - 0.926) < Math.abs(g22 / pick.v - 0.926)) g22 = v;
     }
   }
-  if (todayV) {
-    gold22 = g22
-      ? { d: today, v: g22, ratio: +(g22 / todayV).toFixed(4), from: 'page' }
-      : { d: today, v: Math.round(todayV * lastRatio * 100) / 100, ratio: lastRatio, from: 'ratio' };
+  if (pick && g22) pageLog.push({ src: 'dubaicityofgold', took: takeReal([{ d: today, k24: pick.v, k22: g22 }], 'dubaicityofgold.com') });
+  else pageLog.push({ src: 'dubaicityofgold', took: 0, cands: cands.length });
+
+  /* published prices replace whatever was stored for those days */
+  series.gold.rows = merge(series.gold.rows, [...real].map(([d, r]) => [d, r.k24]));
+  const g22Old = (old.gold22 && old.gold22.rows) || [];
+  series.gold22 = { unit: 'AED per gram', note: '22K, Dubai retail — published days only',
+                    rows: merge(g22Old, [...real].map(([d, r]) => [d, r.k22])) };
+  for (const d of real.keys()) est.delete(d);
+
+  /* Recent days with no published price are left out rather than guessed.
+     Older days, before any published series, are filled from the world
+     price × the usual Dubai premium, and stay marked as estimates. */
+  const recent = iso(Date.now() - 35 * DAY);
+  series.gold.rows = series.gold.rows.filter((r) => !(est.has(r.d) && r.d >= recent));
+  if (spot.length) {
+    const have = new Set(series.gold.rows.map((r) => r.d));
+    const add = spot.filter(([d]) => d < recent && !have.has(d)).map(([d, v]) => [d, v * lift]);
+    for (const [d] of add) est.add(d);
+    series.gold.rows = merge(series.gold.rows, add);
   }
+  const keepDays = new Set(series.gold.rows.map((r) => r.d));
+  series.gold.est = [...est].filter((d) => keepDays.has(d)).sort();
+  const repaired = [];
+  const todayV = real.has(today) ? real.get(today).k24 : 0;
+  sources.gold = [...new Set([...real.values()].map((r) => r.src))].join(' · ') || 'no published price today';
+  const lastReal = [...real.keys()].sort().pop() || null;
+  gold22 = lastReal ? { d: lastReal, v: real.get(lastReal).k22, ratio: +(real.get(lastReal).k22 / real.get(lastReal).k24).toFixed(4), from: real.get(lastReal).src } : gold22;
 
   goldToday = {
     at: today,
     page: cands.map((c) => ({ v: c.v, ctx: c.ctx.slice(0, 110) })),
     picked: pick ? pick.v : null,
     used: todayV || null,
+    realDays: real.size,
+    lastReal,
     expected: expect ? Math.round(expect * 100) / 100 : null,
     usualPremium: +((lift - 1) * 100).toFixed(2),
     repaired
   };
   console.log(`gold: ${today} = ${todayV || '—'} (${sources.gold || 'no figure'}); ` +
               `page offered ${cands.map((c) => c.v).join(', ') || 'nothing'}; expected ${goldToday.expected}; ` +
-              `repaired ${repaired.length}`);
+              `published days ${real.size}`);
 } catch (e) { console.log('gold: failed —', e.message); }
+
+/* --- Kerala: the AKGSMA 22K rate per gram (a pavan is 8 g of it) --- */
+series.kerala = { unit: 'INR per gram', note: '22K, Kerala (AKGSMA)', rows: prev('kerala') };
+try {
+  const seen = new Map();
+  const tryRows = (rows, src) => {
+    let took = 0;
+    for (const r of rows) {
+      if (!r.d || r.d > today) continue;
+      if (!sane(r.k22, 2000, 60000) || !sane(r.k24, 2000, 65000)) continue;
+      const ratio = r.k22 / r.k24;
+      if (ratio < 0.90 || ratio > 0.94) continue;
+      if (seen.has(r.d)) {
+        const a = seen.get(r.d);
+        if (Math.abs(a.k22 / r.k22 - 1) > 0.015) a.conflict = `${src} ${r.k22}`;
+        continue;
+      }
+      seen.set(r.d, { k22: r.k22, src });
+      took++;
+    }
+    return took;
+  };
+  const gr = await readPage('goodreturns-kerala', 'https://www.goodreturns.in/gold-rates/kerala.html');
+  if (gr) { const rows = goodreturnsKerala(gr); pageLog.push({ src: 'goodreturns-kerala', rows: rows.length, took: tryRows(rows, 'goodreturns') }); }
+  const mk = await readPage('meltvalue-kerala', 'https://meltvalue.com/in/gold-rate/kerala');
+  if (mk) { const rows = meltKerala(mk); pageLog.push({ src: 'meltvalue-kerala', rows: rows.length, took: tryRows(rows, 'MeltValue') }); }
+  series.kerala.rows = merge(series.kerala.rows, [...seen].map(([d, r]) => [d, r.k22]));
+  const conflicts = [...seen].filter(([, r]) => r.conflict).map(([d, r]) => `${d}: ${r.k22} vs ${r.conflict}`);
+  if (conflicts.length) pageLog.push({ src: 'kerala-conflicts', list: conflicts.slice(0, 5) });
+  if (seen.size) sources.kerala = [...new Set([...seen.values()].map((r) => r.src))].join(' · ');
+  console.log(`kerala: ${seen.size} days`);
+} catch (e) { console.log('kerala: failed —', e.message); pageLog.push({ src: 'kerala', err: String(e.message || e).slice(0, 100) }); }
 
 /* --- the reasons behind the big moves --- */
 let events = cur.events || {};
@@ -700,16 +849,11 @@ if (!Object.keys(sources).length && !Object.values(series).some((s) => s.rows.le
       updated: today,
       usdAed: AED_PER_USD,
       sources,
-      notes: { goldHistory: goldNotes, goldToday },
+      notes: { goldHistory: goldNotes, goldToday, pages: pageLog },
       series,
       /* today's 22K rate, AED per gram — 8 g of it is a pavan */
       gold22,
-      events,
-      /* kept so an app that has not updated yet still finds its data */
-      unit: 'AED per gram',
-      purity: '24K',
-      history: series.gold.rows,
-      btc: series.btc.rows
-    }, null, 2) + '\n');
+      events
+    }) + '\n');
   console.log(`gold.json: ${counts}`);
 }
