@@ -107,10 +107,16 @@ async function btcSeries() {
     const out = [];
     let toTs = Math.floor(Date.now() / 1000);
     for (let page = 0; page < 4; page++) {
-      const res = await get(`https://min-api.cryptocompare.com/data/v2/histoday?fsym=BTC&tsym=USD&limit=2000&toTs=${toTs}`,
-        { accept: 'application/json' });
-      if (!res.ok) break;
-      const rows = (await res.json())?.Data?.Data || [];
+      /* the free API turns away quick repeat calls, so pause and allow a retry */
+      let rows = [];
+      for (let attempt = 0; attempt < 3 && !rows.length; attempt++) {
+        if (page || attempt) await new Promise((r) => setTimeout(r, 2500 * (attempt + 1)));
+        try {
+          const res = await get(`https://min-api.cryptocompare.com/data/v2/histoday?fsym=BTC&tsym=USD&limit=2000&toTs=${toTs}`,
+            { accept: 'application/json' });
+          if (res.ok) rows = ((await res.json())?.Data?.Data || []).filter((r) => r.close > 0);
+        } catch {}
+      }
       if (!rows.length) break;
       for (const r of rows) {
         const v = r.close * AED_PER_USD;
